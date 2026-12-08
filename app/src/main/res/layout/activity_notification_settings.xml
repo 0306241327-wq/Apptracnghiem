@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <Button
+            android:id="@+id/btnNotificationBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Back"
+            android:textColor="#2455E8"
+            android:backgroundTint="#FFFFFF" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Notification Settings"
+            android:textColor="#17233F"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Choose which notifications you want to receive."
+            android:textColor="#718096"
+            android:textSize="14sp"
+            android:layout_marginBottom="24dp" />
+
+        <Switch
+            android:id="@+id/switchPushNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔔 Push Notifications"
+            android:textColor="#17233F"
+            android:textSize="16sp"
+            android:padding="16dp"
+            android:background="#FFFFFF" />
+
+        <Switch
+            android:id="@+id/switchLearningNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📚 Learning Reminders"
+            android:textColor="#17233F"
+            android:textSize="16sp"
+            android:padding="16dp"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF" />
+
+        <Switch
+            android:id="@+id/switchNewsNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📰 News and Updates"
+            android:textColor="#17233F"
+            android:textSize="16sp"
+            android:padding="16dp"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF" />
+
+        <Switch
+            android:id="@+id/switchPromotionNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🎁 Promotions"
+            android:textColor="#17233F"
+            android:textSize="16sp"
+            android:padding="16dp"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF" />
+
+    </LinearLayout>
+</ScrollView>

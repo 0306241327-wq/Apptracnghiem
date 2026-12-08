@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <Button
+            android:id="@+id/btnPrivacyBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Back"
+            android:textColor="#2455E8"
+            android:backgroundTint="#FFFFFF" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Privacy Policy"
+            android:textColor="#17233F"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Last updated: November 2026"
+            android:textColor="#718096"
+            android:textSize="12sp"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:id="@+id/tvPrivacyContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your Privacy Matters\n\n1. Information We Collect\nThe application may process account information such as your name and email address.\n\n2. How We Use Information\nInformation is used to provide account services and learning features.\n\n3. Data Storage\nAccount information may be stored using Firebase services.\n\n4. Data Security\nWe use available security measures to protect user information.\n\n5. Data Sharing\nInformation should not be shared except as necessary to provide the service or as required by law.\n\n6. Your Choices\nYou may manage your account information through the application.\n\n7. Contact\nContact the application administrator for privacy-related questions."
+            android:textColor="#17233F"
+            android:textSize="15sp"
+            android:lineSpacingExtra="6dp" />
+
+    </LinearLayout>
+</ScrollView>

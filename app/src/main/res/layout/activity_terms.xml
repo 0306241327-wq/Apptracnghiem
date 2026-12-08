@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <Button
+            android:id="@+id/btnTermsBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Back"
+            android:textColor="#2455E8"
+            android:backgroundTint="#FFFFFF" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Terms of Use"
+            android:textColor="#17233F"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvTermsLastUpdated"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Last updated: November 2026"
+            android:textColor="#718096"
+            android:textSize="12sp"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:id="@+id/tvTermsContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Welcome to English12Quiz.\n\n1. Acceptance of Terms\nBy using this application, you agree to these Terms of Use.\n\n2. Account Responsibility\nYou are responsible for maintaining the security of your account.\n\n3. Educational Purpose\nEnglish12Quiz is designed to support English learning and practice.\n\n4. Acceptable Use\nYou must not misuse the application or attempt to disrupt its services.\n\n5. Changes to Terms\nThese terms may be updated when necessary.\n\n6. Contact\nPlease contact the application administrator for questions."
+            android:textColor="#17233F"
+            android:textSize="15sp"
+            android:lineSpacingExtra="6dp" />
+
+    </LinearLayout>
+</ScrollView>

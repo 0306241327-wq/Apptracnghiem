@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- APP -->
+    <string name="app_name">English12 Quiz</string>
+    <string name="brand_english12">ENGLISH 12</string>
+    <string name="brand_english12_quiz">ENGLISH12 QUIZ</string>
+    <string name="back_arrow">← Quay lại</string>
+    <string name="back_chevron">‹ Quay lại</string>
+    <string name="unknown_error">Lỗi không xác định</string>
+    <string name="no_time_available">Chưa có thời gian</string>
+
+    <!-- COMMON BUTTONS -->
+    <string name="button_ok">ĐỒNG Ý</string>
+    <string name="button_cancel">HỦY</string>
+    <string name="button_save">LƯU</string>
+    <string name="button_edit">CHỈNH SỬA</string>
+    <string name="button_back">QUAY LẠI</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_got_it">Đã hiểu</string>
+
+    <!-- AUTH: LOGIN & REGISTER -->
+    <string name="login_title">Đăng nhập</string>
+    <string name="login_subtitle">Chào mừng bạn đến với ứng dụng luyện thi Tiếng Anh 12</string>
+    <string name="email_label">Email</string>
+    <string name="email_hint">Nhập email</string>
+    <string name="password_label">Mật khẩu</string>
+    <string name="password_hint">Nhập mật khẩu</string>
+    <string name="login_button">Đăng nhập</string>
+    <string name="open_register_prompt">Chưa có tài khoản? Đăng ký</string>
+    <string name="error_invalid_email">Email không hợp lệ</string>
+    <string name="error_enter_email">Vui lòng nhập email</string>
+    <string name="error_enter_password">Vui lòng nhập mật khẩu</string>
+    <string name="error_login_failed">Đăng nhập thất bại</string>
+
+    <string name="register_title">Tạo tài khoản</string>
+    <string name="register_subtitle">Đăng ký để bắt đầu luyện thi Tiếng Anh 12</string>
+    <string name="full_name_label">Họ và tên</string>
+    <string name="full_name_hint">Nhập họ và tên</string>
+    <string name="password_min_hint">Ít nhất 6 ký tự</string>
+    <string name="confirm_password_label">Xác nhận mật khẩu</string>
+    <string name="confirm_password_hint">Nhập lại mật khẩu</string>
+    <string name="register_button">Đăng ký</string>
+    <string name="open_login_prompt">Đã có tài khoản? Đăng nhập</string>
+    <string name="error_enter_name">Vui lòng nhập họ tên</string>
+    <string name="error_password_min_length">Mật khẩu cần ít nhất 6 ký tự</string>
+    <string name="error_password_mismatch">Hai mật khẩu không khớp</string>
+    <string name="error_register_failed">Đăng ký thất bại</string>
+    <string name="register_success">Tạo tài khoản thành công</string>
+
+    <!-- ROLE ROUTER -->
+    <string name="role_error_title">Không xác định được vai trò</string>
+    <string name="role_missing_firestore">Tài khoản chưa có quyền teacher hoặc student trong Firestore. Hãy kiểm tra users/%1$s</string>
+    <string name="role_read_failed">Không đọc được quyền tài khoản: %1$s</string>
+    <string name="action_sign_out">Đăng xuất</string>
+
+    <!-- EXAM RESULT & REVIEW -->
+    <string name="exam_result_time_up">Đã hết thời gian — bài thi của bạn đã được tự động nộp</string>
+    <string name="exam_result_success">Nộp bài thành công!</string>
+    <string name="exam_result_heading_submitted">Nộp bài thành công</string>
+    <string name="exam_result_default_title">Tên đề thi</string>
+    <string name="exam_result_default_score">0.00 / 10</string>
+    <string name="exam_result_default_summary">Đúng 0/0 câu</string>
+    <string name="exam_result_score_format">%1$.2f / 10</string>
+    <string name="exam_result_summary">Đúng %1$d/%2$d câu • Đã trả lời %3$d/%4$d câu</string>
+    <string name="back_to_home">Về trang chủ</string>
+
+    <string name="review_heading">Xem lại bài làm</string>
+    <string name="review_heading_time_up">Hết giờ — Xem lại bài làm</string>
+    <string name="review_default_summary">Đúng: 0 • Sai: 0 • Bỏ trống: 0</string>
+    <string name="review_legend">Màu xanh: đáp án đúng   •   Màu đỏ: đáp án chọn sai</string>
+    <string name="review_summary_format">Đúng: %1$d   •   Sai: %2$d   •   Bỏ trống: %3$d</string>
+    <string name="review_status_unanswered">CHƯA TRẢ LỜI</string>
+    <string name="review_status_correct">ĐÚNG ✓</string>
+    <string name="review_status_wrong">SAI ✗</string>
+    <string name="review_option_correct_selected">   ✓ Bạn chọn đúng</string>
+    <string name="review_option_correct">   ✓ Đáp án đúng</string>
+    <string name="review_option_selected">   ✗ Bạn đã chọn</string>
+    <string name="review_unanswered">Chưa trả lời</string>
+    <string name="review_unknown">Không xác định</string>
+    <string name="review_your_choice">Bạn đã chọn: %1$s</string>
+    <string name="review_correct_answer">Đáp án đúng: %1$s</string>
+    <string name="review_open_failed_title">Không mở được bài xem lại</string>
+    <string name="review_load_failed_message">Không đọc được dữ liệu xem lại: %1$s</string>
+
+    <!-- LOADING -->
+    <string name="loading_brand">ENGLISH 12 QUIZ</string>
+    <string name="loading_status">Đang chuẩn bị ứng dụng...</string>
+
+    <!-- PRE-EXAM & DO EXAM -->
+    <string name="missing_quiz_id">Thiếu mã đề thi</string>
+    <string name="pre_exam_badge">TRƯỚC KHI THI</string>
+    <string name="pre_exam_loading_title">Đang tải tên đề thi...</string>
+    <string name="pre_exam_topic_placeholder">Chủ đề</string>
+    <string name="pre_exam_info_heading">Thông tin đề thi</string>
+    <string name="pre_exam_label_questions">Số câu hỏi</string>
+    <string name="pre_exam_label_duration">Thời gian làm bài</string>
+    <string name="pre_exam_label_attempts">Số lượt làm tối đa</string>
+    <string name="pre_exam_label_mode">Chế độ</string>
+    <string name="pre_exam_label_shuffle">Thứ tự câu hỏi / đáp án</string>
+    <string name="pre_exam_placeholder">—</string>
+    <string name="pre_exam_hint_ready">Đọc kỹ hướng dẫn và chuẩn bị trước khi bắt đầu.</string>
+    <string name="pre_exam_hint_empty">Đề chưa có câu hỏi nên chưa thể bắt đầu.</string>
+    <string name="start_exam_button">Bắt đầu làm bài</string>
+    <string name="question_count_format">%1$d câu hỏi</string>
+    <string name="duration_minutes_format">%1$d phút</string>
+    <string name="unlimited">Không giới hạn</string>
+    <string name="mode_ranked">Có xếp hạng</string>
+    <string name="mode_practice">Chỉ luyện tập</string>
+    <string name="shuffle_both">Đảo câu hỏi và đáp án</string>
+    <string name="shuffle_questions">Đảo thứ tự câu hỏi</string>
+    <string name="shuffle_answers">Đảo thứ tự đáp án</string>
+    <string name="shuffle_none">Giữ thứ tự ban đầu</string>
+    <string name="quiz_load_failed">Không tải được thông tin đề thi</string>
+
+    <string name="do_exam_loading_title">Đang tải đề thi...</string>
+    <string name="do_exam_selected_format">Đã chọn: %1$d/%2$d câu</string>
+    <string name="do_exam_timer_placeholder">--:--</string>
+    <string name="do_exam_submit_button">Nộp bài</string>
+    <string name="do_exam_submitting_button">Đang lưu kết quả...</string>
+    <string name="do_exam_leave_title">Rời phòng thi?</string>
+    <string name="do_exam_leave_message">Nếu rời màn hình, bài làm chưa nộp có thể bị mất.</string>
+    <string name="do_exam_stay">Ở lại</string>
+    <string name="do_exam_leave">Rời đi</string>
+    <string name="do_exam_submit_title">Xác nhận nộp bài</string>
+    <string name="do_exam_submit_message">Bạn đã trả lời %1$d/%2$d câu. Bạn muốn nộp bài ngay?</string>
+    <string name="do_exam_continue">Làm tiếp</string>
+    <string name="do_exam_save_review_failed_title">Bài đã nộp thành công</string>
+    <string name="do_exam_save_review_failed_message">Điểm đã được lưu, nhưng không lưu được dữ liệu xem lại trên máy: %1$s</string>
+    <string name="exam_question_prefix">Câu %1$d: %2$s</string>
+    <string name="exam_option_format">%1$s. %2$s</string>
+    <string name="exam_load_error">Không tải được bài thi: %1$s</string>
+    <string name="exam_save_error">Chưa lưu được bài: %1$s. Hãy thử nộp lại.</string>
+
+    <!-- STUDENT HOME -->
+    <string name="student_home_greeting">Xin chào, %1$s!</string>
+    <string name="student_home_default_greeting">Xin chào, bạn!</string>
+    <string name="student_space_label">KHÔNG GIAN HỌC TẬP</string>
+    <string name="student_home_tagline">Học theo nhịp của bạn, tiến bộ mỗi ngày!</string>
+    <string name="student_level_up_title">✦ READY TO LEVEL UP?</string>
+    <string name="student_level_up_subtitle">Chọn một đề thi và bắt đầu thử sức!</string>
+    <string name="explore_quizzes_title">Khám phá đề thi</string>
+    <string name="explore_quizzes_subtitle">Các đề đang mở dành cho bạn</string>
+    <string name="no_live_quizzes">Hiện chưa có đề thi đang mở (Live).</string>
+    <string name="quizzes_load_error_short">Không tải được đề. Kiểm tra mạng hoặc quyền Firebase.</string>
+    <string name="quizzes_load_error">Không tải được danh sách đề thi</string>
+    <string name="student_default_name">Học sinh</string>
+    <string name="student_avatar_fallback">HS</string>
+    <string name="no_email_vn">Chưa có email</string>
+    <string name="quiz_attempts">%1$d lượt</string>
+    <string name="unlimited_attempts">Không giới hạn lượt</string>
+    <string name="quiz_meta_format">%1$d câu • %2$d phút • %3$s</string>
+    <string name="mode_ranked_short">Thi xếp hạng</string>
+    <string name="mode_practice_short">Luyện tập</string>
+    <string name="live_quizzes_count">%1$d đề thi đang mở</string>
+    <string name="loading_list">Đang tải danh sách...</string>
+    <string name="live_quizzes_from_firebase">Danh sách đề đang mở từ Firebase</string>
+    <string name="no_live_quizzes_short">Chưa có đề thi đang mở.</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_quizzes">Quizzes</string>
+    <string name="nav_results">Results</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="results_badge">HỌC TẬP / THÀNH TÍCH</string>
+    <string name="results_subtitle">Nhìn lại từng cột mốc bạn đã đạt được.</string>
+    <string name="loading_history">Đang tải lịch sử...</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_passed">Đạt</string>
+    <string name="filter_failed">Chưa đạt</string>
+    <string name="no_attempts_yet">Bạn chưa có bài làm nào.</string>
+    <string name="results_load_failed_summary">Chưa thể tải kết quả</string>
+    <string name="results_load_failed_detail">Không tải được lịch sử bài làm: %1$s</string>
+    <string name="results_history_read_error">Không đọc được lịch sử thi</string>
+    <string name="no_attempts_summary">Chưa có lượt làm bài nào</string>
+    <string name="results_summary_format">%1$d lượt làm • Điểm TB %2$s/10</string>
+    <string name="no_attempts_encouragement">Bạn chưa có bài làm nào. Hãy thử một đề thi nhé!</string>
+    <string name="no_results_in_filter">Không có kết quả trong bộ lọc này.</string>
+    <string name="default_exam_title">Bài thi</string>
+    <string name="status_passed">Đạt</string>
+    <string name="status_failed">Chưa đạt</string>
+    <string name="result_card_detail">%1$d câu • %2$d đúng • %3$s</string>
+    <string name="submitted_at_format">Đã nộp: %1$s</string>
+    <string name="result_dialog_message">Điểm: %1$s/10\nĐúng: %2$d/%3$d câu\nTrạng thái: %4$s\n\nMàn hình này hiển thị kết quả đã lưu. Để xem lại đáp án từng câu, cần liên kết với dữ liệu bài nộp.</string>
+
+    <string name="student_profile_badge">HỌC SINH / MY SPACE</string>
+    <string name="student_profile_subtitle">Thông tin cá nhân và hành trình học tập.</string>
+    <string name="student_role_badge">● HỌC SINH • STUDENT</string>
+    <string name="edit_display_name_short">✎ Chỉnh tên hiển thị</string>
+    <string name="learning_overview">Tổng quan học tập</string>
+    <string name="stat_average_score">Điểm TB</string>
+    <string name="stat_attempts">Lượt làm</string>
+    <string name="stat_passed">Bài đạt</string>
+    <string name="account_explore_section">KHÁM PHÁ TÀI KHOẢN</string>
+    <string name="my_results_item">▥   Kết quả của tôi       ›</string>
+    <string name="my_quizzes_item">▤   Đề thi của tôi           ›</string>
+    <string name="notification_settings_item">🔔   Cài đặt thông báo       ›</string>
+    <string name="faq_item">❓   Câu hỏi thường gặp       ›</string>
+    <string name="terms_item">📄   Điều khoản sử dụng       ›</string>
+    <string name="privacy_item">🛡   Quyền riêng tư dữ liệu   ›</string>
+    <string name="sign_out_item">⇥   Đăng xuất tài khoản  ›</string>
+
+    <string name="edit_name_dialog_title">Đổi tên hiển thị</string>
+    <string name="name_length_error">Tên phải dài từ 2 đến 40 ký tự</string>
+    <string name="name_updated_toast">Đã cập nhật tên</string>
+    <string name="name_save_failed_toast">Không lưu được tên: %1$s</string>
+    <string name="logout_dialog_title">Đăng xuất</string>
+    <string name="logout_dialog_message">Bạn có muốn đăng xuất tài khoản?</string>
+
+    <!-- TEACHER DASHBOARD, FORM, QUESTIONS & RESULTS -->
+    <string name="teacher_dashboard_title">Dashboard</string>
+    <string name="teacher_greeting">Xin chào Giảng viên 👋</string>
+    <string name="teacher_dashboard_subtitle">Quản lý đề thi và theo dõi kết quả sinh viên</string>
+    <string name="teacher_create_card_title">Tạo bộ đề trắc nghiệm mới</string>
+    <string name="teacher_create_card_subtitle">Thiết lập thời gian, thêm câu hỏi A/B/C/D và mở đề cho lớp</string>
+    <string name="btn_create_quiz">+ Tạo đề thi mới</string>
+    <string name="btn_open_teacher_profile">Hồ sơ giáo viên</string>
+    <string name="stat_total_quizzes">Tổng số đề</string>
+    <string name="stat_live_quizzes">Đang mở (Live)</string>
+    <string name="stat_upcoming_quizzes">Chưa mở (Upcoming)</string>
+    <string name="stat_completed_quizzes">Đã đóng (Completed)</string>
+    <string name="my_quizzes_teacher_heading">Đề thi của tôi</string>
+    <string name="teacher_empty_quizzes">Bạn chưa tạo đề nào. Nhấn "+ Tạo đề thi mới" ở trên.</string>
+    <string name="teacher_quizzes_load_failed">Không tải được đề thi: %1$s</string>
+    <string name="teacher_action_edit">Sửa thông tin đề</string>
+    <string name="teacher_action_questions">Quản lý câu hỏi</string>
+    <string name="teacher_action_results">Xem kết quả</string>
+    <string name="teacher_action_status">Đổi trạng thái</string>
+    <string name="teacher_action_delete">Xoá đề</string>
+    <string name="status_dialog_title">Trạng thái</string>
+    <string name="add_questions_before_live">Hãy thêm câu hỏi trước khi mở đề</string>
+    <string name="delete_quiz_title">Xoá đề "%1$s"?</string>
+    <string name="delete_quiz_message">Toàn bộ câu hỏi của đề sẽ bị xoá. Kết quả đã nộp vẫn được giữ.</string>
+    <string name="teacher_quiz_info_format">%1$d phút • %2$d câu hỏi</string>
+
+    <string name="quiz_form_create_title">Tạo đề thi mới</string>
+    <string name="quiz_form_edit_title">Sửa thông tin đề</string>
+    <string name="quiz_form_save_create">Lưu &amp; Tiếp tục thêm câu hỏi</string>
+    <string name="quiz_form_save_update">Cập nhật đề thi</string>
+    <string name="quiz_title_label">Tên đề thi</string>
+    <string name="quiz_title_hint">Ví dụ: Kiểm tra giữa kỳ Lập trình</string>
+    <string name="quiz_subject_label">Môn học</string>
+    <string name="quiz_subject_hint">Ví dụ: Lập trình Android</string>
+    <string name="quiz_subject_picker_hint">Chạm để chọn cấp học và môn học</string>
+    <string name="quiz_duration_label">Thời gian làm bài (phút)</string>
+    <string name="quiz_duration_hint">Ví dụ: 45</string>
+    <string name="quiz_status_label">Trạng thái đề</string>
+    <string name="error_enter_quiz_title">Nhập tên đề thi</string>
+    <string name="error_select_subject">Hãy chọn cấp học và môn học</string>
+    <string name="error_duration_positive">Thời gian phải lớn hơn 0</string>
+    <string name="error_live_needs_questions">Đề chưa có câu hỏi. Chọn Upcoming rồi thêm câu hỏi trước.</string>
+    <string name="error_not_logged_in">Chưa đăng nhập</string>
+    <string name="quiz_saved_toast">Đã lưu đề thi</string>
+    <string name="quiz_save_failed_toast">Lưu thất bại: %1$s</string>
+    <string name="quiz_load_error_toast">Không tải được đề: %1$s</string>
+    <string name="select_grade_level_title">Chọn cấp học</string>
+    <string name="select_topic_for_level_title">Chọn nội dung - %1$s</string>
+    <string name="grade_primary">Tiểu học (Lớp 1–5)</string>
+    <string name="grade_lower_secondary">THCS (Lớp 6–9)</string>
+    <string name="grade_upper_secondary">THPT (Lớp 10–12)</string>
+
+    <string name="btn_publish_live">Mở đề (Live)</string>
+    <string name="add_new_question_heading">+ Thêm câu hỏi mới</string>
+    <string name="question_text_hint">Nhập nội dung câu hỏi...</string>
+    <string name="option_a_hint">Đáp án A</string>
+    <string name="option_b_hint">Đáp án B</string>
+    <string name="option_c_hint">Đáp án C</string>
+    <string name="option_d_hint">Đáp án D</string>
+    <string name="correct_answer_label">Đáp án đúng:</string>
+    <string name="btn_save_question">Lưu câu hỏi vào đề</string>
+    <string name="created_questions_heading">Danh sách câu hỏi đã tạo</string>
+    <string name="field_required_error">Không được để trống</string>
+    <string name="question_added_toast">Đã thêm câu hỏi</string>
+    <string name="question_add_failed_toast">Thêm thất bại: %1$s</string>
+    <string name="add_at_least_one_question">Hãy thêm ít nhất một câu hỏi</string>
+    <string name="quiz_opened_live_toast">Đề đã mở (Live)</string>
+    <string name="generic_error_toast">Lỗi: %1$s</string>
+    <string name="questions_load_failed_toast">Không tải được câu hỏi: %1$s</string>
+    <string name="btn_import_excel_csv">Nhập Excel / CSV</string>
+    <string name="no_questions_in_quiz">Chưa có câu hỏi nào trong đề này.</string>
+    <string name="question_item_title_format">%1$d. %2$s</string>
+    <string name="correct_answer_suffix"> ✓ (Đáp án đúng)</string>
+    <string name="cannot_delete_title">Không thể xóa</string>
+    <string name="missing_question_id">Câu hỏi chưa có ID Firestore hợp lệ.</string>
+    <string name="delete_question_title">Xóa câu hỏi?</string>
+    <string name="delete_question_message">Bạn có chắc muốn xóa câu hỏi:\n\n%1$s</string>
+    <string name="deleting_question_toast">Đang xóa câu hỏi...</string>
+    <string name="question_deleted_toast">Xóa câu hỏi thành công</string>
+    <string name="delete_question_failed_title">Xóa câu hỏi thất bại</string>
+    <string name="delete_question_failed_detail">Mã lỗi: %1$s\n\nChi tiết: %2$s\n\nQuiz ID: %3$s\nQuestion ID: %4$s</string>
+
+    <string name="import_questions_title">Nhập câu hỏi</string>
+    <string name="import_back_button">Quay lại</string>
+    <string name="import_from_file_heading">Nhập câu hỏi từ Excel hoặc CSV</string>
+    <string name="import_from_file_desc">Chọn tệp .xlsx hoặc .csv chứa các câu hỏi trắc nghiệm. Hệ thống sẽ kiểm tra dữ liệu trước khi nhập lên Firebase.</string>
+    <string name="btn_choose_file">Chọn file Excel / CSV</string>
+    <string name="no_file_selected">Chưa chọn file nào</string>
+    <string name="preview_questions_heading">Xem trước câu hỏi</string>
+    <string name="preview_placeholder">Sau khi chọn file, các câu hỏi sẽ được hiển thị tại đây.</string>
+    <string name="import_ready_status">Sẵn sàng nhập dữ liệu</string>
+    <string name="btn_import_to_firebase">Nhập câu hỏi lên Firebase</string>
+    <string name="import_busy_leave_warning">Đang nhập câu hỏi, không nên rời màn hình</string>
+    <string name="unsupported_file_format">Chỉ hỗ trợ Excel .xlsx hoặc CSV .csv; file .xls hãy lưu lại thành .xlsx</string>
+    <string name="reading_file_format">Đang đọc: %1$s</string>
+    <string name="file_too_large_8mb">File lớn hơn 8 MB</string>
+    <string name="cannot_open_file">Không mở được file</string>
+    <string name="selected_file_format">Đã chọn: %1$s (%2$d câu)</string>
+    <string name="preview_correct_line">Đáp án đúng: %1$s</string>
+    <string name="preview_more_questions">\n\n... và %1$d câu khác</string>
+    <string name="file_validated_ready">Đã kiểm tra dữ liệu. Có thể nhập lên Firebase.</string>
+    <string name="cannot_read_file_format">Không đọc được: %1$s</string>
+    <string name="check_file_and_retry">Hãy kiểm tra file và chọn lại.</string>
+    <string name="confirm_import_title">Nhập %1$d câu hỏi?</string>
+    <string name="confirm_import_message">Thêm vào đề hiện tại và tăng questionCount tương ứng. Nếu nhập lại cùng file, các câu sẽ bị trùng. Bạn chắc chắn muốn nhập?</string>
+    <string name="confirm_import_positive">Nhập</string>
+    <string name="uploading_progress_format">Đang gửi 0/%1$d câu...</string>
+    <string name="saved_progress_format">Đã lưu %1$d/%2$d câu hỏi</string>
+    <string name="import_completed_status">Đã nhập %1$d câu hỏi thành công!</string>
+    <string name="import_completed_toast">Đã thêm $count câu hỏi lên Firebase</string>
+    <string name="import_incomplete_status">Nhập chưa hoàn tất: %1$s</string>
+    <string name="import_interrupted_toast">Nhập bị gián đoạn; xem số câu đã lưu ở màn hình.</string>
+
+    <string name="results_screen_title_format">Kết quả: %1$s</string>
+    <string name="missing_quiz_id_short">Thiếu mã đề</string>
+    <string name="no_student_submissions">Chưa có học sinh nào nộp bài.</string>
+    <string name="teacher_results_summary_format">%1$d lượt nộp • điểm trung bình %2$s • cao nhất %3$s</string>
+    <string name="anonymous_student">(ẩn danh)</string>
+    <string name="teacher_result_row_format">%1$d. %2$s</string>
+    <string name="time_up_suffix"> • hết giờ</string>
+    <string name="teacher_result_detail_format">Điểm %1$s/10 • đúng %2$d/%3$d%4$s</string>
+    <string name="results_load_error_toast">Không tải được kết quả: %1$s</string>
+
+    <!-- PROFILE & ACCOUNT SETTINGS -->
+    <string name="profile_title">Hồ sơ cá nhân</string>
+    <string name="profile_edit">Chỉnh sửa hồ sơ</string>
+    <string name="profile_teacher">Giáo viên</string>
+    <string name="profile_student">Học sinh</string>
+    <string name="profile_avatar">Ảnh đại diện</string>
+    <string name="profile_cover">Ảnh bìa</string>
+
+    <string name="my_account">Tài khoản của tôi</string>
+    <string name="update_personal_info">Cập nhật thông tin cá nhân</string>
+    <string name="edit_display_name">Chỉnh sửa tên hiển thị</string>
+    <string name="account_management">Quản lý tài khoản</string>
+    <string name="account_security_description">Bảo mật và quản lý quyền truy cập</string>
+    <string name="biometric_login">Đăng nhập sinh trắc học</string>
+    <string name="change_password">Đổi mật khẩu</string>
+    <string name="delete_account">Xóa tài khoản</string>
+    <string name="logout">Đăng xuất</string>
+
+    <!-- NOTIFICATIONS -->
+    <string name="notifications_section">Thông báo</string>
+    <string name="notification_settings">Cài đặt thông báo</string>
+    <string name="push_notification">Thông báo đẩy</string>
+    <string name="learning_notification">Học tập</string>
+    <string name="news_notification">Tin tức</string>
+    <string name="promotion_notification">Khuyến mãi</string>
+
+    <!-- SUPPORT -->
+    <string name="support_information">Hỗ trợ &amp; Thông tin</string>
+    <string name="faq">Câu hỏi thường gặp</string>
+    <string name="terms">Điều khoản dịch vụ</string>
+    <string name="privacy">Quyền riêng tư dữ liệu</string>
+    <string name="rate_app">Đánh giá ứng dụng</string>
+    <string name="language">Ngôn ngữ</string>
+
+    <!-- LANGUAGE -->
+    <string name="choose_language">Chọn ngôn ngữ</string>
+    <string name="english">Tiếng Anh</string>
+    <string name="vietnamese">Tiếng Việt</string>
+
+    <!-- TEACHER PROFILE -->
+    <string name="teacher_profile_back">‹ Quay lại</string>
+    <string name="teacher_space_label">ENGLISH12 / KHÔNG GIAN GIÁO VIÊN</string>
+    <string name="teacher_profile">Hồ sơ giáo viên</string>
+    <string name="teacher_profile_heading">Hồ sơ giảng dạy</string>
+    <string name="teacher_profile_subtitle">Không gian quản lý thông tin giáo viên</string>
+    <string name="teacher_name_fallback">Giáo viên</string>
+    <string name="teacher_avatar_fallback">G</string>
+    <string name="no_email">Không có email</string>
+    <string name="role_checking">Đang kiểm tra tài khoản...</string>
+    <string name="teacher_role">GIÁO VIÊN</string>
+    <string name="teacher_permission_missing">Không tìm thấy quyền giáo viên</string>
+    <string name="role_load_failed">Không thể tải quyền tài khoản</string>
+    <string name="teacher_account_required">Tài khoản này không có quyền giáo viên</string>
+    <string name="profile_load_error">Lỗi hồ sơ: %1$s</string>
+    <string name="teacher_profile_footer">ENGLISH12 QUIZ • GIÁO VIÊN</string>
+
+    <!-- EDIT DISPLAY NAME -->
+    <string name="display_name_hint">Tên hiển thị</string>
+    <string name="edit_display_name_title">Chỉnh sửa tên hiển thị</string>
+    <string name="display_name_invalid">Tên phải có từ 2 đến 40 ký tự</string>
+    <string name="display_name_updated">Cập nhật tên hiển thị thành công</string>
+    <string name="firestore_name_update_failed">Đã cập nhật tên xác thực nhưng Firestore gặp lỗi: %1$s</string>
+    <string name="name_update_failed">Không thể cập nhật tên: %1$s</string>
+
+    <!-- CHANGE PASSWORD -->
+    <string name="change_password_title">Đổi mật khẩu</string>
+    <string name="change_password_message">Gửi liên kết đặt lại mật khẩu đến %1$s?</string>
+    <string name="change_password_cancel">HỦY</string>
+    <string name="change_password_send">GỬI</string>
+    <string name="account_email_not_found">Không tìm thấy email tài khoản</string>
+    <string name="password_reset_sent">Đã gửi email đặt lại mật khẩu thành công.</string>
+    <string name="password_reset_failed">Không thể gửi email đặt lại mật khẩu: %1$s</string>
+
+    <!-- FEATURES NOT READY -->
+    <string name="biometric_dialog_title">Đăng nhập sinh trắc học</string>
+    <string name="biometric_not_ready">Chức năng xác thực bằng vân tay hoặc khuôn mặt chưa được tích hợp.</string>
+    <string name="delete_account_dialog_title">Xóa tài khoản</string>
+    <string name="delete_account_not_ready">Chức năng này cần xác thực lại danh tính và xử lý dữ liệu Firebase trước khi sử dụng.</string>
+
+    <!-- RATE APP -->
+    <string name="play_store_unavailable">Không thể mở Google Play</string>
+
+    <!-- LOGOUT -->
+    <string name="logout_confirm_title">Đăng xuất?</string>
+    <string name="logout_confirm_message">Bạn có chắc chắn muốn đăng xuất khỏi tài khoản giáo viên không?</string>
+    <string name="logout_confirm_button">Đăng xuất</string>
+
+    <!-- NOTIFICATION SETTINGS SCREEN -->
+    <string name="notification_settings_title">Cài đặt thông báo</string>
+    <string name="notification_settings_description">Quản lý những thông báo bạn muốn nhận.</string>
+    <string name="notification_back">QUAY LẠI</string>
+
+    <!-- NOTIFICATION OPTIONS -->
+    <string name="notification_push_title">Thông báo đẩy</string>
+    <string name="notification_push_description">Bật hoặc tắt tất cả thông báo của ứng dụng.</string>
+    <string name="notification_learning_title">Thông báo học tập</string>
+    <string name="notification_learning_description">Nhận thông tin cập nhật về bài học, bài kiểm tra và hoạt động học tập.</string>
+    <string name="notification_news_title">Thông báo tin tức</string>
+    <string name="notification_news_description">Nhận tin tức và thông báo mới nhất.</string>
+    <string name="notification_promotion_title">Thông báo khuyến mãi</string>
+    <string name="notification_promotion_description">Nhận thông tin về các chương trình khuyến mãi và ưu đãi đặc biệt.</string>
+    <string name="notification_option_text">%1$s  %2$s\n%3$s</string>
+
+    <string name="language_item">🌐   Ngôn ngữ                    ›</string>
+    <string name="quizzes_library_badge">THƯ VIỆN ĐỀ THI</string>
+    <string name="quizzes_library_subtitle">Lựa chọn đề phù hợp để luyện tập và tiến bộ.</string>
+
+    <string name="delete_account_item">🗑   Xóa tài khoản                ›</string>
+    <string name="delete_account_confirm_title">Xóa tài khoản?</string>
+    <string name="delete_account_confirm_message">Hành động này sẽ xóa vĩnh viễn tài khoản và dữ liệu hồ sơ của bạn, không thể hoàn tác.</string>
+    <string name="reauth_required_title">Xác nhận mật khẩu</string>
+    <string name="reauth_required_message">Vì lý do bảo mật, hãy nhập mật khẩu hiện tại để xóa tài khoản.</string>
+    <string name="account_deleted_toast">Đã xóa tài khoản thành công</string>
+    <string name="delete_account_error">Không thể xóa tài khoản: %1$s</string>
+
+    <string name="biometric_item">🔐   Biometric Login               ›</string>
+    <string name="biometric_prompt_title">Xác thực sinh trắc học</string>
+    <string name="biometric_prompt_subtitle">Xác nhận bằng vân tay hoặc khuôn mặt</string>
+    <string name="biometric_prompt_negative">Hủy</string>
+    <string name="biometric_not_available">Thiết bị không hỗ trợ xác thực sinh trắc học</string>
+    <string name="biometric_not_enrolled">Thiết bị chưa cài đặt vân tay hoặc khuôn mặt</string>
+    <string name="biometric_enabled_toast">Đã bật đăng nhập sinh trắc học</string>
+    <string name="biometric_disabled_toast">Đã tắt đăng nhập sinh trắc học</string>
+    <string name="biometric_auth_failed_toast">Xác thực sinh trắc học thất bại: %1$s</string>
+
+    <!-- Student Home & PvP & History (Vietnamese) -->
+    <string name="default_score_zero">0.0</string>
+    <string name="default_count_zero">0</string>
+    <string name="sh_all_topics">Tất cả</string>
+    <string name="sh_change_photo">📷 Đổi ảnh đại diện</string>
+    <string name="sh_avatar_dialog_title">Ảnh đại diện</string>
+    <string name="sh_avatar_pick_gallery">Chọn ảnh từ thư viện</string>
+    <string name="sh_avatar_remove">Xóa ảnh đại diện (dùng chữ cái)</string>
+    <string name="sh_avatar_read_error">Không đọc được ảnh đã chọn.</string>
+    <string name="sh_avatar_updated">Đã cập nhật ảnh đại diện!</string>
+    <string name="sh_avatar_removed">Đã xóa ảnh đại diện.</string>
+    <string name="sh_search_quizzes_hint">🔍 Tìm kiếm bộ đề theo tên hoặc chủ đề...</string>
+    <string name="sh_fav_filter">♡ Yêu thích</string>
+    <string name="sh_fav_filtering">♥ Đang lọc Yêu thích</string>
+    <string name="sh_fav_added">Đã thêm \'%1$s\' vào Yêu thích ♥</string>
+    <string name="sh_fav_removed">Đã bỏ khỏi Yêu thích</string>
+    <string name="sh_leaderboard_btn">🏆 Bảng xếp hạng</string>
+    <string name="sh_history_btn">📜 Lịch sử làm bài</string>
+    <string name="sh_pvp_btn">⚔️ Thách đấu người chơi (PvP)</string>
+    <string name="sh_pvp_dialog_title">⚔️ Đấu trường Online (1vs1)</string>
+    <string name="sh_pvp_random_btn">⚡ GHÉP ĐỐI THỦ NGẪU NHIÊN (1vs1)</string>
+    <string name="sh_pvp_no_live_quiz">Chưa có đề thi nào đang mở.</string>
+    <string name="sh_pvp_code_hint">Nhập mã phòng 6 số</string>
+    <string name="sh_pvp_join_btn">Vào phòng</string>
+    <string name="sh_pvp_create_private_btn">+ Tạo phòng riêng với bạn (Mã 6 số)</string>
+    <string name="sh_pvp_loading_rooms">Đang tải danh sách phòng &amp; lịch sử đấu...</string>
+    <string name="sh_pvp_empty_rooms">Bấm \'⚡ GHÉP ĐỐI THỦ NGẪU NHIÊN\' để tìm người chơi ngay lập tức, hoặc tạo phòng riêng gửi mã cho bạn bè!</string>
+    <string name="sh_pvp_random_tag">⚡ Ghép ngẫu nhiên</string>
+    <string name="sh_pvp_room_tag">Phòng #%1$s</string>
+    <string name="sh_pvp_waiting_player">Người chơi: %1$s • 🟢 Đang tìm đối thủ</string>
+    <string name="sh_pvp_back_queue">Quay lại hàng đợi</string>
+    <string name="sh_pvp_match_now">⚔️ Ghép cặp &amp; Thi ngay</string>
+    <string name="sh_pvp_opponent_fallback">Đối thủ</string>
+    <string name="sh_pvp_winner">🏆 %1$s thắng</string>
+    <string name="sh_pvp_draw">🤝 Hòa nhau</string>
+    <string name="sh_pvp_result_label">Kết quả: %1$s</string>
+    <string name="sh_pvp_playing_label">Trận đấu đang diễn ra</string>
+    <string name="sh_pvp_load_error">Lỗi tải danh sách: %1$s</string>
+    <string name="sh_btn_refresh">Làm mới</string>
+    <string name="sh_btn_close">Đóng</string>
+    <string name="sh_random_opt_any">🎲 Ngẫu nhiên mọi bộ đề (Tìm nhanh nhất)</string>
+    <string name="sh_minutes_short">phút</string>
+    <string name="sh_random_choose_label">Chọn chế độ ghép trận ngẫu nhiên:</string>
+    <string name="sh_random_dialog_title">⚡ Ghép đối thủ ngẫu nhiên</string>
+    <string name="sh_random_find_now">Tìm đối thủ ngay</string>
+    <string name="sh_random_searching">Đang tìm đối thủ ngẫu nhiên...</string>
+    <string name="sh_random_error">Lỗi ghép trận: %1$s</string>
+    <string name="sh_create_room_label">Chọn bộ đề thi đấu trực tuyến:</string>
+    <string name="sh_create_room_title">Tạo phòng chờ trực tuyến</string>
+    <string name="sh_create_room_submit">Mở phòng &amp; Chờ đối thủ</string>
+    <string name="sh_create_room_error">Lỗi tạo phòng: %1$s</string>
+    <string name="sh_lb_this_week">Tuần này</string>
+    <string name="sh_lb_this_month">Tháng này</string>
+    <string name="sh_lb_loading">Đang tải bảng xếp hạng...</string>
+    <string name="sh_lb_empty">Chưa có dữ liệu xếp hạng cho bộ lọc này.</string>
+    <string name="sh_lb_pts_unit">điểm</string>
+    <string name="sh_lb_error">Lỗi tải bảng xếp hạng: %1$s</string>
+    <string name="sh_lb_dialog_title">🏆 Bảng xếp hạng học tập</string>
+    <string name="sh_history_load_error">Không tải được lịch sử: %1$s</string>
+    <string name="sh_history_empty_all">Bạn chưa hoàn thành bài kiểm tra nào.</string>
+    <string name="sh_history_topic_label">Chủ đề: </string>
+    <string name="sh_history_empty_filtered_summary">Đã làm 0 lượt ở mục lọc này</string>
+    <string name="sh_history_empty_filtered">Không có bài làm nào phù hợp với bộ lọc.</string>
+    <string name="sh_history_completed_lbl">Đã làm</string>
+    <string name="sh_history_attempts_lbl">lượt</string>
+    <string name="sh_history_avg_lbl">Điểm trung bình</string>
+    <string name="sh_status_passed">Đạt</string>
+    <string name="sh_status_failed">Chưa đạt</string>
+    <string name="sh_just_now">Vừa xong</string>
+    <string name="sh_lbl_score">Điểm</string>
+    <string name="sh_lbl_correct">Đúng</string>
+    <string name="sh_lbl_wrong">Sai</string>
+    <string name="sh_lbl_unanswered">Chưa làm</string>
+    <string name="sh_lbl_total_time">Tổng thời gian trả lời</string>
+    <string name="sh_lbl_at_time">Lúc</string>
+    <string name="sh_btn_view_detail">Xem chi tiết</string>
+    <string name="sh_btn_redo">Làm lại</string>
+    <string name="sh_review_local_only">Chi tiết câu hỏi chỉ lưu trên thiết bị đã nộp bài này.</string>
+    <string name="sh_change_pass_unsupported">Tài khoản không hỗ trợ đổi mật khẩu.</string>
+    <string name="sh_old_password_hint">Mật khẩu cũ</string>
+    <string name="sh_new_password_hint">Mật khẩu mới (ít nhất 6 ký tự)</string>
+    <string name="sh_confirm_password_hint">Xác nhận lại mật khẩu mới</string>
+    <string name="sh_btn_update">Cập nhật</string>
+    <string name="sh_err_enter_old_pass">Vui lòng nhập mật khẩu cũ.</string>
+    <string name="sh_err_new_pass_length">Mật khẩu mới phải có ít nhất 6 ký tự.</string>
+    <string name="sh_err_same_pass">Mật khẩu mới không được trùng mật khẩu cũ.</string>
+    <string name="sh_err_confirm_pass">Xác nhận mật khẩu mới không khớp!</string>
+    <string name="sh_pass_updated">Đổi mật khẩu thành công!</string>
+    <string name="sh_pass_update_error">Lỗi cập nhật: %1$s</string>
+    <string name="sh_old_pass_wrong">Mật khẩu cũ không chính xác.</string>
+</resources>

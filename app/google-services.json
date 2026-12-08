@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "564024396145",
+    "project_id": "english12quiz-569e1",
+    "storage_bucket": "english12quiz-569e1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:564024396145:android:a6f88771a5da25f2f2ced0",
+        "android_client_info": {
+          "package_name": "com.example.english12quiz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAvh4gRYPXy_Kv8yb06GX458JaIPjOuMJ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

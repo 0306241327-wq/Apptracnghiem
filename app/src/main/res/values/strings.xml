@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- APP -->
+    <string name="app_name">English12 Quiz</string>
+    <string name="brand_english12">ENGLISH 12</string>
+    <string name="brand_english12_quiz">ENGLISH12 QUIZ</string>
+    <string name="back_arrow">← Back</string>
+    <string name="back_chevron">‹ Back</string>
+    <string name="unknown_error">Unknown error</string>
+    <string name="no_time_available">No timestamp available</string>
+
+    <!-- COMMON BUTTONS -->
+    <string name="button_ok">OK</string>
+    <string name="button_cancel">CANCEL</string>
+    <string name="button_save">SAVE</string>
+    <string name="button_edit">EDIT</string>
+    <string name="button_back">BACK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_got_it">Got it</string>
+
+    <!-- AUTH: LOGIN & REGISTER -->
+    <string name="login_title">Sign In</string>
+    <string name="login_subtitle">Welcome to the Grade 12 English quiz app</string>
+    <string name="email_label">Email</string>
+    <string name="email_hint">Enter email</string>
+    <string name="password_label">Password</string>
+    <string name="password_hint">Enter password</string>
+    <string name="login_button">Sign In</string>
+    <string name="open_register_prompt">Don\'t have an account? Sign Up</string>
+    <string name="error_invalid_email">Invalid email address</string>
+    <string name="error_enter_email">Please enter your email</string>
+    <string name="error_enter_password">Please enter your password</string>
+    <string name="error_login_failed">Sign-in failed</string>
+
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Sign up to start practicing Grade 12 English</string>
+    <string name="full_name_label">Full Name</string>
+    <string name="full_name_hint">Enter full name</string>
+    <string name="password_min_hint">At least 6 characters</string>
+    <string name="confirm_password_label">Confirm Password</string>
+    <string name="confirm_password_hint">Re-enter password</string>
+    <string name="register_button">Sign Up</string>
+    <string name="open_login_prompt">Already have an account? Sign In</string>
+    <string name="error_enter_name">Please enter your full name</string>
+    <string name="error_password_min_length">Password must be at least 6 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_register_failed">Registration failed</string>
+    <string name="register_success">Account created successfully</string>
+
+    <!-- ROLE ROUTER -->
+    <string name="role_error_title">Unable to determine role</string>
+    <string name="role_missing_firestore">Account does not have a teacher or student role in Firestore. Please check users/%1$s</string>
+    <string name="role_read_failed">Unable to read account role: %1$s</string>
+    <string name="action_sign_out">Sign Out</string>
+
+    <!-- EXAM RESULT & REVIEW -->
+    <string name="exam_result_time_up">Time is up — your exam was submitted automatically</string>
+    <string name="exam_result_success">Submitted successfully!</string>
+    <string name="exam_result_heading_submitted">Submitted successfully</string>
+    <string name="exam_result_default_title">Exam Title</string>
+    <string name="exam_result_default_score">0.00 / 10</string>
+    <string name="exam_result_default_summary">Correct 0/0 questions</string>
+    <string name="exam_result_score_format">%1$.2f / 10</string>
+    <string name="exam_result_summary">Correct %1$d/%2$d questions • Answered %3$d/%4$d questions</string>
+    <string name="back_to_home">Back to Home</string>
+
+    <string name="review_heading">Review Answers</string>
+    <string name="review_heading_time_up">Time\'s Up — Review Answers</string>
+    <string name="review_default_summary">Correct: 0 • Wrong: 0 • Skipped: 0</string>
+    <string name="review_legend">Green: correct answer   •   Red: wrong selection</string>
+    <string name="review_summary_format">Correct: %1$d   •   Wrong: %2$d   •   Skipped: %3$d</string>
+    <string name="review_status_unanswered">UNANSWERED</string>
+    <string name="review_status_correct">CORRECT ✓</string>
+    <string name="review_status_wrong">WRONG ✗</string>
+    <string name="review_option_correct_selected">   ✓ Your correct answer</string>
+    <string name="review_option_correct">   ✓ Correct answer</string>
+    <string name="review_option_selected">   ✗ Your selection</string>
+    <string name="review_unanswered">Unanswered</string>
+    <string name="review_unknown">Unknown</string>
+    <string name="review_your_choice">Your choice: %1$s</string>
+    <string name="review_correct_answer">Correct answer: %1$s</string>
+    <string name="review_open_failed_title">Unable to open review</string>
+    <string name="review_load_failed_message">Unable to load review data: %1$s</string>
+
+    <!-- LOADING -->
+    <string name="loading_brand">ENGLISH 12 QUIZ</string>
+    <string name="loading_status">Preparing application...</string>
+
+    <!-- PRE-EXAM & DO EXAM -->
+    <string name="missing_quiz_id">Missing quiz ID</string>
+    <string name="pre_exam_badge">BEFORE STARTING</string>
+    <string name="pre_exam_loading_title">Loading quiz title...</string>
+    <string name="pre_exam_topic_placeholder">Topic</string>
+    <string name="pre_exam_info_heading">Quiz Information</string>
+    <string name="pre_exam_label_questions">Questions</string>
+    <string name="pre_exam_label_duration">Duration</string>
+    <string name="pre_exam_label_attempts">Max Attempts</string>
+    <string name="pre_exam_label_mode">Mode</string>
+    <string name="pre_exam_label_shuffle">Question / Answer Order</string>
+    <string name="pre_exam_placeholder">—</string>
+    <string name="pre_exam_hint_ready">Read the instructions carefully and get ready before starting.</string>
+    <string name="pre_exam_hint_empty">This quiz has no questions yet and cannot be started.</string>
+    <string name="start_exam_button">Start Quiz</string>
+    <string name="question_count_format">%1$d questions</string>
+    <string name="duration_minutes_format">%1$d minutes</string>
+    <string name="unlimited">Unlimited</string>
+    <string name="mode_ranked">Ranked</string>
+    <string name="mode_practice">Practice only</string>
+    <string name="shuffle_both">Shuffle questions and answers</string>
+    <string name="shuffle_questions">Shuffle question order</string>
+    <string name="shuffle_answers">Shuffle answer order</string>
+    <string name="shuffle_none">Keep original order</string>
+    <string name="quiz_load_failed">Unable to load quiz details</string>
+
+    <string name="do_exam_loading_title">Loading quiz...</string>
+    <string name="do_exam_selected_format">Selected: %1$d/%2$d questions</string>
+    <string name="do_exam_timer_placeholder">--:--</string>
+    <string name="do_exam_submit_button">Submit</string>
+    <string name="do_exam_submitting_button">Saving result...</string>
+    <string name="do_exam_leave_title">Leave exam?</string>
+    <string name="do_exam_leave_message">If you leave this screen, unsubmitted progress may be lost.</string>
+    <string name="do_exam_stay">Stay</string>
+    <string name="do_exam_leave">Leave</string>
+    <string name="do_exam_submit_title">Confirm submission</string>
+    <string name="do_exam_submit_message">You have answered %1$d/%2$d questions. Submit now?</string>
+    <string name="do_exam_continue">Keep working</string>
+    <string name="do_exam_save_review_failed_title">Exam submitted</string>
+    <string name="do_exam_save_review_failed_message">Your score was saved, but local review data could not be saved: %1$s</string>
+    <string name="exam_question_prefix">Question %1$d: %2$s</string>
+    <string name="exam_option_format">%1$s. %2$s</string>
+    <string name="exam_load_error">Unable to load exam: %1$s</string>
+    <string name="exam_save_error">Could not save exam: %1$s. Please try submitting again.</string>
+
+    <!-- STUDENT HOME -->
+    <string name="student_home_greeting">Hello, %1$s!</string>
+    <string name="student_home_default_greeting">Hello, friend!</string>
+    <string name="student_space_label">LEARNING SPACE</string>
+    <string name="student_home_tagline">Learn at your own pace, improve every day!</string>
+    <string name="student_level_up_title">✦ READY TO LEVEL UP?</string>
+    <string name="student_level_up_subtitle">Pick a quiz and put your skills to the test!</string>
+    <string name="explore_quizzes_title">Explore Quizzes</string>
+    <string name="explore_quizzes_subtitle">Live quizzes available for you</string>
+    <string name="no_live_quizzes">There are no live quizzes right now.</string>
+    <string name="quizzes_load_error_short">Unable to load quizzes. Check your connection or Firebase permissions.</string>
+    <string name="quizzes_load_error">Unable to load quiz list</string>
+    <string name="student_default_name">Student</string>
+    <string name="student_avatar_fallback">ST</string>
+    <string name="no_email_vn">No email</string>
+    <string name="quiz_attempts">%1$d attempts</string>
+    <string name="unlimited_attempts">Unlimited attempts</string>
+    <string name="quiz_meta_format">%1$d questions • %2$d mins • %3$s</string>
+    <string name="mode_ranked_short">Ranked</string>
+    <string name="mode_practice_short">Practice</string>
+    <string name="live_quizzes_count">%1$d live quizzes</string>
+    <string name="loading_list">Loading list...</string>
+    <string name="live_quizzes_from_firebase">Live quizzes from Firebase</string>
+    <string name="no_live_quizzes_short">No live quizzes available.</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_quizzes">Quizzes</string>
+    <string name="nav_results">Results</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="results_badge">LEARNING / ACHIEVEMENTS</string>
+    <string name="results_subtitle">Look back at every milestone you\'ve reached.</string>
+    <string name="loading_history">Loading history...</string>
+    <string name="filter_all">All</string>
+    <string name="filter_passed">Passed</string>
+    <string name="filter_failed">Failed</string>
+    <string name="no_attempts_yet">You have no exam attempts yet.</string>
+    <string name="results_load_failed_summary">Unable to load results</string>
+    <string name="results_load_failed_detail">Unable to load attempt history: %1$s</string>
+    <string name="results_history_read_error">Unable to read exam history</string>
+    <string name="no_attempts_summary">No attempts yet</string>
+    <string name="results_summary_format">%1$d attempts • Avg %2$s/10</string>
+    <string name="no_attempts_encouragement">You haven\'t taken any quiz yet. Try one now!</string>
+    <string name="no_results_in_filter">No results match this filter.</string>
+    <string name="default_exam_title">Exam</string>
+    <string name="status_passed">Passed</string>
+    <string name="status_failed">Failed</string>
+    <string name="result_card_detail">%1$d questions • %2$d correct • %3$s</string>
+    <string name="submitted_at_format">Submitted: %1$s</string>
+    <string name="result_dialog_message">Score: %1$s/10\nCorrect: %2$d/%3$d questions\nStatus: %4$s\n\nThis screen shows saved summary results. Per-question review requires linked submission data.</string>
+
+    <string name="student_profile_badge">STUDENT / MY SPACE</string>
+    <string name="student_profile_subtitle">Personal info and learning journey.</string>
+    <string name="student_role_badge">● STUDENT</string>
+    <string name="edit_display_name_short">✎ Edit Display Name</string>
+    <string name="learning_overview">Learning Overview</string>
+    <string name="stat_average_score">Avg Score</string>
+    <string name="stat_attempts">Attempts</string>
+    <string name="stat_passed">Passed</string>
+    <string name="account_explore_section">ACCOUNT EXPLORE</string>
+    <string name="my_results_item">▥   My Results                  ›</string>
+    <string name="my_quizzes_item">▤   My Quizzes                  ›</string>
+    <string name="notification_settings_item">🔔   Notification Settings       ›</string>
+    <string name="faq_item">❓   FAQ                         ›</string>
+    <string name="terms_item">📄   Terms of Service            ›</string>
+    <string name="privacy_item">🛡   Data Privacy                ›</string>
+    <string name="sign_out_item">⇥   Sign Out                    ›</string>
+
+    <string name="edit_name_dialog_title">Edit display name</string>
+    <string name="name_length_error">Name must be 2 to 40 characters</string>
+    <string name="name_updated_toast">Name updated</string>
+    <string name="name_save_failed_toast">Could not save name: %1$s</string>
+    <string name="logout_dialog_title">Sign out</string>
+    <string name="logout_dialog_message">Do you want to sign out of your account?</string>
+
+    <!-- TEACHER DASHBOARD, FORM, QUESTIONS & RESULTS -->
+    <string name="teacher_dashboard_title">Dashboard</string>
+    <string name="teacher_greeting">Hello, Teacher 👋</string>
+    <string name="teacher_dashboard_subtitle">Manage quizzes and track student results</string>
+    <string name="teacher_create_card_title">Create a new quiz</string>
+    <string name="teacher_create_card_subtitle">Set duration, add A/B/C/D questions and open for your class</string>
+    <string name="btn_create_quiz">+ Create New Quiz</string>
+    <string name="btn_open_teacher_profile">Teacher Profile</string>
+    <string name="stat_total_quizzes">Total Quizzes</string>
+    <string name="stat_live_quizzes">Live</string>
+    <string name="stat_upcoming_quizzes">Upcoming</string>
+    <string name="stat_completed_quizzes">Completed</string>
+    <string name="my_quizzes_teacher_heading">My Quizzes</string>
+    <string name="teacher_empty_quizzes">You haven\'t created any quiz yet. Tap "+ Create New Quiz" above.</string>
+    <string name="teacher_quizzes_load_failed">Unable to load quizzes: %1$s</string>
+    <string name="teacher_action_edit">Edit quiz info</string>
+    <string name="teacher_action_questions">Manage questions</string>
+    <string name="teacher_action_results">View results</string>
+    <string name="teacher_action_status">Change status</string>
+    <string name="teacher_action_delete">Delete quiz</string>
+    <string name="status_dialog_title">Status</string>
+    <string name="add_questions_before_live">Add questions before opening the quiz</string>
+    <string name="delete_quiz_title">Delete "%1$s"?</string>
+    <string name="delete_quiz_message">All questions in this quiz will be deleted. Submitted results are kept.</string>
+    <string name="teacher_quiz_info_format">%1$d mins • %2$d questions</string>
+
+    <string name="quiz_form_create_title">Create New Quiz</string>
+    <string name="quiz_form_edit_title">Edit Quiz Info</string>
+    <string name="quiz_form_save_create">Save &amp; Continue to Questions</string>
+    <string name="quiz_form_save_update">Update Quiz</string>
+    <string name="quiz_title_label">Quiz Title</string>
+    <string name="quiz_title_hint">Example: Midterm English Test</string>
+    <string name="quiz_subject_label">Subject</string>
+    <string name="quiz_subject_hint">Example: Grade 12 English</string>
+    <string name="quiz_subject_picker_hint">Tap to select grade level and subject</string>
+    <string name="quiz_duration_label">Duration (minutes)</string>
+    <string name="quiz_duration_hint">Example: 45</string>
+    <string name="quiz_status_label">Quiz Status</string>
+    <string name="error_enter_quiz_title">Enter quiz title</string>
+    <string name="error_select_subject">Select grade level and subject</string>
+    <string name="error_duration_positive">Duration must be greater than 0</string>
+    <string name="error_live_needs_questions">Quiz has no questions. Choose Upcoming and add questions first.</string>
+    <string name="error_not_logged_in">Not signed in</string>
+    <string name="quiz_saved_toast">Quiz saved</string>
+    <string name="quiz_save_failed_toast">Save failed: %1$s</string>
+    <string name="quiz_load_error_toast">Unable to load quiz: %1$s</string>
+    <string name="select_grade_level_title">Select grade level</string>
+    <string name="select_topic_for_level_title">Select topic - %1$s</string>
+    <string name="grade_primary">Primary (Grades 1–5)</string>
+    <string name="grade_lower_secondary">Lower Secondary (Grades 6–9)</string>
+    <string name="grade_upper_secondary">Upper Secondary (Grades 10–12)</string>
+
+    <string name="btn_publish_live">Open (Live)</string>
+    <string name="add_new_question_heading">+ Add New Question</string>
+    <string name="question_text_hint">Enter question text...</string>
+    <string name="option_a_hint">Option A</string>
+    <string name="option_b_hint">Option B</string>
+    <string name="option_c_hint">Option C</string>
+    <string name="option_d_hint">Option D</string>
+    <string name="correct_answer_label">Correct answer:</string>
+    <string name="btn_save_question">Save Question to Quiz</string>
+    <string name="created_questions_heading">Created Questions</string>
+    <string name="field_required_error">Cannot be empty</string>
+    <string name="question_added_toast">Question added</string>
+    <string name="question_add_failed_toast">Failed to add: %1$s</string>
+    <string name="add_at_least_one_question">Add at least one question</string>
+    <string name="quiz_opened_live_toast">Quiz is now Live</string>
+    <string name="generic_error_toast">Error: %1$s</string>
+    <string name="questions_load_failed_toast">Unable to load questions: %1$s</string>
+    <string name="btn_import_excel_csv">Import Excel / CSV</string>
+    <string name="no_questions_in_quiz">No questions in this quiz yet.</string>
+    <string name="question_item_title_format">%1$d. %2$s</string>
+    <string name="correct_answer_suffix"> ✓ (Correct answer)</string>
+    <string name="cannot_delete_title">Cannot delete</string>
+    <string name="missing_question_id">Question does not have a valid Firestore ID.</string>
+    <string name="delete_question_title">Delete question?</string>
+    <string name="delete_question_message">Are you sure you want to delete this question:\n\n%1$s</string>
+    <string name="deleting_question_toast">Deleting question...</string>
+    <string name="question_deleted_toast">Question deleted</string>
+    <string name="delete_question_failed_title">Failed to delete question</string>
+    <string name="delete_question_failed_detail">Error code: %1$s\n\nDetails: %2$s\n\nQuiz ID: %3$s\nQuestion ID: %4$s</string>
+
+    <string name="import_questions_title">Import Questions</string>
+    <string name="import_back_button">Back</string>
+    <string name="import_from_file_heading">Import Questions from Excel or CSV</string>
+    <string name="import_from_file_desc">Choose an .xlsx or .csv file containing multiple-choice questions. Data will be validated before importing to Firebase.</string>
+    <string name="btn_choose_file">Choose Excel / CSV File</string>
+    <string name="no_file_selected">No file selected</string>
+    <string name="preview_questions_heading">Question Preview</string>
+    <string name="preview_placeholder">After choosing a file, questions will appear here.</string>
+    <string name="import_ready_status">Ready to import data</string>
+    <string name="btn_import_to_firebase">Import Questions to Firebase</string>
+    <string name="import_busy_leave_warning">Import in progress, avoid leaving this screen</string>
+    <string name="unsupported_file_format">Only Excel .xlsx or CSV .csv are supported; please save .xls files as .xlsx</string>
+    <string name="reading_file_format">Reading: %1$s</string>
+    <string name="file_too_large_8mb">File exceeds 8 MB</string>
+    <string name="cannot_open_file">Cannot open file</string>
+    <string name="selected_file_format">Selected: %1$s (%2$d questions)</string>
+    <string name="preview_correct_line">Correct answer: %1$s</string>
+    <string name="preview_more_questions">\n\n... and %1$d more questions</string>
+    <string name="file_validated_ready">Data validated. Ready to import to Firebase.</string>
+    <string name="cannot_read_file_format">Cannot read: %1$s</string>
+    <string name="check_file_and_retry">Please check the file and select again.</string>
+    <string name="confirm_import_title">Import %1$d questions?</string>
+    <string name="confirm_import_message">Add to the current quiz and increase questionCount accordingly. Importing the same file again will create duplicates. Proceed?</string>
+    <string name="confirm_import_positive">Import</string>
+    <string name="uploading_progress_format">Uploading 0/%1$d questions...</string>
+    <string name="saved_progress_format">Saved %1$d/%2$d questions</string>
+    <string name="import_completed_status">Imported %1$d questions successfully!</string>
+    <string name="import_completed_toast">Added %1$d questions to Firebase</string>
+    <string name="import_incomplete_status">Import incomplete: %1$s</string>
+    <string name="import_interrupted_toast">Import interrupted; check saved count on screen.</string>
+
+    <string name="results_screen_title_format">Results: %1$s</string>
+    <string name="missing_quiz_id_short">Missing quiz ID</string>
+    <string name="no_student_submissions">No student submissions yet.</string>
+    <string name="teacher_results_summary_format">%1$d submissions • avg %2$s • highest %3$s</string>
+    <string name="anonymous_student">(anonymous)</string>
+    <string name="teacher_result_row_format">%1$d. %2$s</string>
+    <string name="time_up_suffix"> • time up</string>
+    <string name="teacher_result_detail_format">Score %1$s/10 • %2$d/%3$d correct%4$s</string>
+    <string name="results_load_error_toast">Unable to load results: %1$s</string>
+
+    <!-- PROFILE & ACCOUNT SETTINGS -->
+    <string name="profile_title">Personal Profile</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_teacher">Teacher</string>
+    <string name="profile_student">Student</string>
+    <string name="profile_avatar">Profile Picture</string>
+    <string name="profile_cover">Cover Photo</string>
+
+    <string name="my_account">My Account</string>
+    <string name="update_personal_info">Update personal information</string>
+    <string name="edit_display_name">Edit Display Name</string>
+    <string name="account_management">Account Management</string>
+    <string name="account_security_description">Security and access management</string>
+    <string name="biometric_login">Biometric Login</string>
+    <string name="change_password">Change Password</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="logout">Log Out</string>
+
+    <!-- NOTIFICATIONS -->
+    <string name="notifications_section">Notifications</string>
+    <string name="notification_settings">Notification Settings</string>
+    <string name="push_notification">Push Notifications</string>
+    <string name="learning_notification">Learning</string>
+    <string name="news_notification">News</string>
+    <string name="promotion_notification">Promotion</string>
+
+    <!-- SUPPORT -->
+    <string name="support_information">Support &amp; Information</string>
+    <string name="faq">Frequently Asked Questions</string>
+    <string name="terms">Terms of Service</string>
+    <string name="privacy">Data Privacy</string>
+    <string name="rate_app">Rate This App</string>
+    <string name="language">Language</string>
+
+    <!-- LANGUAGE -->
+    <string name="choose_language">Choose Language</string>
+    <string name="english">English</string>
+    <string name="vietnamese">Vietnamese</string>
+
+    <!-- TEACHER PROFILE -->
+    <string name="teacher_profile_back">‹ Back</string>
+    <string name="teacher_space_label">ENGLISH12 / TEACHER SPACE</string>
+    <string name="teacher_profile">Teacher Profile</string>
+    <string name="teacher_profile_heading">Teaching Profile</string>
+    <string name="teacher_profile_subtitle">Teacher information management space</string>
+    <string name="teacher_name_fallback">Teacher</string>
+    <string name="teacher_avatar_fallback">T</string>
+    <string name="no_email">No email</string>
+    <string name="role_checking">Checking account...</string>
+    <string name="teacher_role">TEACHER</string>
+    <string name="teacher_permission_missing">Teacher permission not found</string>
+    <string name="role_load_failed">Unable to load account role</string>
+    <string name="teacher_account_required">This account does not have teacher permission</string>
+    <string name="profile_load_error">Profile error: %1$s</string>
+    <string name="teacher_profile_footer">ENGLISH12 QUIZ • TEACHER</string>
+
+    <!-- EDIT DISPLAY NAME -->
+    <string name="display_name_hint">Display name</string>
+    <string name="edit_display_name_title">Edit display name</string>
+    <string name="display_name_invalid">Name must contain 2–40 characters</string>
+    <string name="display_name_updated">Display name updated successfully</string>
+    <string name="firestore_name_update_failed">Authentication name updated, but Firestore failed: %1$s</string>
+    <string name="name_update_failed">Unable to update name: %1$s</string>
+
+    <!-- CHANGE PASSWORD -->
+    <string name="change_password_title">Change password</string>
+    <string name="change_password_message">Send a password reset link to %1$s?</string>
+    <string name="change_password_cancel">CANCEL</string>
+    <string name="change_password_send">SEND</string>
+    <string name="account_email_not_found">Account email not found</string>
+    <string name="password_reset_sent">Password reset email sent successfully.</string>
+    <string name="password_reset_failed">Unable to send password reset email: %1$s</string>
+
+    <!-- FEATURES NOT READY -->
+    <string name="biometric_dialog_title">Biometric Login</string>
+    <string name="biometric_not_ready">Fingerprint or face authentication has not been integrated yet.</string>
+    <string name="delete_account_dialog_title">Delete Account</string>
+    <string name="delete_account_not_ready">This feature requires identity re-authentication and Firebase data handling before it can be used.</string>
+
+    <!-- RATE APP -->
+    <string name="play_store_unavailable">Unable to open Google Play</string>
+
+    <!-- LOGOUT -->
+    <string name="logout_confirm_title">Sign out?</string>
+    <string name="logout_confirm_message">Are you sure you want to sign out of your teacher account?</string>
+    <string name="logout_confirm_button">Sign out</string>
+
+    <!-- NOTIFICATION SETTINGS SCREEN -->
+    <string name="notification_settings_title">Notification Settings</string>
+    <string name="notification_settings_description">Manage the notifications you want to receive.</string>
+    <string name="notification_back">BACK</string>
+
+    <!-- NOTIFICATION OPTIONS -->
+    <string name="notification_push_title">Push Notifications</string>
+    <string name="notification_push_description">Enable or disable all app notifications.</string>
+    <string name="notification_learning_title">Learning Notifications</string>
+    <string name="notification_learning_description">Receive updates about lessons, quizzes and learning activities.</string>
+    <string name="notification_news_title">News Notifications</string>
+    <string name="notification_news_description">Receive the latest news and announcements.</string>
+    <string name="notification_promotion_title">Promotional Notifications</string>
+    <string name="notification_promotion_description">Receive information about promotions and special offers.</string>
+    <string name="notification_option_text">%1$s  %2$s\n%3$s</string>
+
+    <string name="language_item">🌐   Language                    ›</string>
+    <string name="quizzes_library_badge">QUIZ LIBRARY</string>
+    <string name="quizzes_library_subtitle">Pick a suitable quiz to practice and improve.</string>
+
+    <string name="delete_account_item">🗑   Delete Account              ›</string>
+    <string name="delete_account_confirm_title">Delete Account?</string>
+    <string name="delete_account_confirm_message">This will permanently delete your account and profile data. This action cannot be undone.</string>
+    <string name="reauth_required_title">Confirm Password</string>
+    <string name="reauth_required_message">For security, please enter your current password to delete your account.</string>
+    <string name="account_deleted_toast">Account deleted successfully</string>
+    <string name="delete_account_error">Could not delete account: %1$s</string>
+
+    <string name="biometric_item">🔐   Biometric Login               ›</string>
+    <string name="biometric_prompt_title">Biometric Authentication</string>
+    <string name="biometric_prompt_subtitle">Verify your fingerprint or face</string>
+    <string name="biometric_prompt_negative">Cancel</string>
+    <string name="biometric_not_available">Biometric authentication is not available on this device</string>
+    <string name="biometric_not_enrolled">No fingerprint or face enrolled on this device</string>
+    <string name="biometric_enabled_toast">Biometric login enabled</string>
+    <string name="biometric_disabled_toast">Biometric login disabled</string>
+    <string name="biometric_auth_failed_toast">Biometric authentication failed: %1$s</string>
+
+    <!-- Student Home & PvP & History (English) -->
+    <string name="default_score_zero">0.0</string>
+    <string name="default_count_zero">0</string>
+    <string name="sh_all_topics">All</string>
+    <string name="sh_change_photo">📷 Change profile photo</string>
+    <string name="sh_avatar_dialog_title">Profile Photo</string>
+    <string name="sh_avatar_pick_gallery">Choose from gallery</string>
+    <string name="sh_avatar_remove">Remove photo (use initials)</string>
+    <string name="sh_avatar_read_error">Could not read selected image.</string>
+    <string name="sh_avatar_updated">Profile photo updated!</string>
+    <string name="sh_avatar_removed">Profile photo removed.</string>
+    <string name="sh_search_quizzes_hint">🔍 Search quizzes by title or topic...</string>
+    <string name="sh_fav_filter">♡ Favorites</string>
+    <string name="sh_fav_filtering">♥ Filtering Favorites</string>
+    <string name="sh_fav_added">Added \'%1$s\' to Favorites ♥</string>
+    <string name="sh_fav_removed">Removed from Favorites</string>
+    <string name="sh_leaderboard_btn">🏆 Leaderboard</string>
+    <string name="sh_history_btn">📜 Attempt History</string>
+    <string name="sh_pvp_btn">⚔️ Player Challenge (PvP)</string>
+    <string name="sh_pvp_dialog_title">⚔️ Online Arena (1vs1)</string>
+    <string name="sh_pvp_random_btn">⚡ RANDOM MATCHMAKING (1vs1)</string>
+    <string name="sh_pvp_no_live_quiz">No live quizzes available yet.</string>
+    <string name="sh_pvp_code_hint">Enter 6-digit room code</string>
+    <string name="sh_pvp_join_btn">Join</string>
+    <string name="sh_pvp_create_private_btn">+ Create private room (6-digit code)</string>
+    <string name="sh_pvp_loading_rooms">Loading rooms &amp; match history...</string>
+    <string name="sh_pvp_empty_rooms">Tap \'⚡ RANDOM MATCHMAKING\' to find an opponent immediately, or create a private room to share the code!</string>
+    <string name="sh_pvp_random_tag">⚡ Random Match</string>
+    <string name="sh_pvp_room_tag">Room #%1$s</string>
+    <string name="sh_pvp_waiting_player">Player: %1$s • 🟢 Searching for opponent</string>
+    <string name="sh_pvp_back_queue">Return to queue</string>
+    <string name="sh_pvp_match_now">⚔️ Match &amp; Play Now</string>
+    <string name="sh_pvp_opponent_fallback">Opponent</string>
+    <string name="sh_pvp_winner">🏆 %1$s wins</string>
+    <string name="sh_pvp_draw">🤝 Draw</string>
+    <string name="sh_pvp_result_label">Result: %1$s</string>
+    <string name="sh_pvp_playing_label">Match in progress</string>
+    <string name="sh_pvp_load_error">Failed to load rooms: %1$s</string>
+    <string name="sh_btn_refresh">Refresh</string>
+    <string name="sh_btn_close">Close</string>
+    <string name="sh_random_opt_any">🎲 Any random quiz (Fastest match)</string>
+    <string name="sh_minutes_short">min</string>
+    <string name="sh_random_choose_label">Choose random matchmaking mode:</string>
+    <string name="sh_random_dialog_title">⚡ Random Matchmaking</string>
+    <string name="sh_random_find_now">Find Opponent Now</string>
+    <string name="sh_random_searching">Searching for random opponent...</string>
+    <string name="sh_random_error">Matchmaking error: %1$s</string>
+    <string name="sh_create_room_label">Select quiz for online battle:</string>
+    <string name="sh_create_room_title">Create Online Waiting Room</string>
+    <string name="sh_create_room_submit">Open Room &amp; Wait</string>
+    <string name="sh_create_room_error">Failed to create room: %1$s</string>
+    <string name="sh_lb_this_week">This Week</string>
+    <string name="sh_lb_this_month">This Month</string>
+    <string name="sh_lb_loading">Loading leaderboard...</string>
+    <string name="sh_lb_empty">No leaderboard data for this filter.</string>
+    <string name="sh_lb_pts_unit">pts</string>
+    <string name="sh_lb_error">Failed to load leaderboard: %1$s</string>
+    <string name="sh_lb_dialog_title">🏆 Learning Leaderboard</string>
+    <string name="sh_history_load_error">Failed to load history: %1$s</string>
+    <string name="sh_history_empty_all">You have not completed any quizzes yet.</string>
+    <string name="sh_history_topic_label">Topic: </string>
+    <string name="sh_history_empty_filtered_summary">0 attempts for this filter</string>
+    <string name="sh_history_empty_filtered">No attempts match the selected filter.</string>
+    <string name="sh_history_completed_lbl">Completed</string>
+    <string name="sh_history_attempts_lbl">attempts</string>
+    <string name="sh_history_avg_lbl">Average score</string>
+    <string name="sh_status_passed">Passed</string>
+    <string name="sh_status_failed">Failed</string>
+    <string name="sh_just_now">Just now</string>
+    <string name="sh_lbl_score">Score</string>
+    <string name="sh_lbl_correct">Correct</string>
+    <string name="sh_lbl_wrong">Wrong</string>
+    <string name="sh_lbl_unanswered">Unanswered</string>
+    <string name="sh_lbl_total_time">Total time</string>
+    <string name="sh_lbl_at_time">At</string>
+    <string name="sh_btn_view_detail">View Details</string>
+    <string name="sh_btn_redo">Retake</string>
+    <string name="sh_review_local_only">Question details are only saved on the device that submitted this attempt.</string>
+    <string name="sh_change_pass_unsupported">This account does not support password change.</string>
+    <string name="sh_old_password_hint">Current password</string>
+    <string name="sh_new_password_hint">New password (at least 6 characters)</string>
+    <string name="sh_confirm_password_hint">Confirm new password</string>
+    <string name="sh_btn_update">Update</string>
+    <string name="sh_err_enter_old_pass">Please enter your current password.</string>
+    <string name="sh_err_new_pass_length">New password must be at least 6 characters.</string>
+    <string name="sh_err_same_pass">New password must differ from current password.</string>
+    <string name="sh_err_confirm_pass">New password confirmation does not match!</string>
+    <string name="sh_pass_updated">Password changed successfully!</string>
+    <string name="sh_pass_update_error">Update failed: %1$s</string>
+    <string name="sh_old_pass_wrong">Current password is incorrect.</string>
+
+</resources>

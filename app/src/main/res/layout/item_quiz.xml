@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="#FFFFFF"
+    android:orientation="vertical"
+    android:padding="18dp"
+    android:elevation="2dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/tvQuizTopic"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chủ đề: Ngữ pháp"
+        android:textColor="#2455E8"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvQuizTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Đề luyện thi Tiếng Anh 12"
+        android:textColor="#1E3558"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvQuizMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="30 câu • 45 phút • 3 lượt làm"
+        android:textColor="#66758A"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/tvQuizRanking"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Có xếp hạng"
+        android:textColor="#15804D"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

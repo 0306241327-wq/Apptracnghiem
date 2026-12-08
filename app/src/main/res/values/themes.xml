@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.English12"
+        parent="Theme.AppCompat.Light.NoActionBar">
+
+        <item name="colorAccent">#2458E8</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F4F6FA</item>
+
+    </style>
+
+</resources>

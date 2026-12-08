@@ -1,0 +1,1140 @@
+﻿=== FirestoreQuizRepository.kt ===
+package com.example.english12quiz.data.repository
+
+import com.example.english12quiz.data.model.Quiz
+import com.google.firebase.firestore.FirebaseFirestore
+
+class FirestoreQuizRepository(
+    private val db: FirebaseFirestore = FirebaseFirestore.getInstance()
+) : QuizRepository {
+
+    // Chỉ lấy các đề giáo viên đã mở (status = "Live").
+    override fun getAvailableQuizzes(callback: (Result<List<Quiz>>) -> Unit) {
+        db.collection("quizzes")
+            .whereEqualTo("status", Quiz.LIVE)
+            .get()
+            .addOnSuccessListener { snapshot ->
+                val result = runCatching {
+                    snapshot.documents.map { document ->
+                        val quiz = document.toObject(Quiz::class.java)
+                            ?: throw IllegalStateException(
+                                "Không đọc được đề: ${document.id}"
+                            )
+                        quiz.copy(id = document.id)
+                    }.sortedBy { it.title.lowercase() }
+                }
+                callback(result)
+            }
+            .addOnFailureListener { error ->
+                callback(Result.failure(error))
+            }
+    }
+
+    // Lấy lại thông tin từ Firestore khi mở màn hình Trước khi thi.
+    fun getLiveQuiz(
+        quizId: String,
+        callback: (Result<Quiz>) -> Unit
+    ) {
+        if (quizId.isBlank()) {
+            callback(Result.failure(IllegalArgumentException("Thiếu mã đề thi")))
+            return
+        }
+
+        db.collection("quizzes")
+            .document(quizId)
+            .get()
+            .addOnSuccessListener { document ->
+                val result = runCatching {
+                    val quiz = document.toObject(Quiz::class.java)
+                        ?: throw IllegalStateException("Đề thi không tồn tại")
+                    if (quiz.status != Quiz.LIVE) {
+                        throw IllegalStateException("Đề thi chưa mở hoặc đã đóng")
+                    }
+                    quiz.copy(id = document.id)
+                }
+                callback(result)
+            }
+            .addOnFailureListener { error ->
+                callback(Result.failure(error))
+            }
+    }
+}
+=== DoExamActivity.kt ===
+package com.example.english12quiz.ui.student
+
+import android.app.AlertDialog
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.widget.Button
+import android.widget.ProgressBar
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.english12quiz.R
+import com.example.english12quiz.data.model.ExamQuestion
+import com.example.english12quiz.data.repository.FirestoreExamRepository
+import java.util.Locale
+
+class DoExamActivity : AppCompatActivity () {
+
+    companion object {
+        const val EXTRA_QUIZ_ID = "QUIZ_ID"
+    }
+
+    private lateinit var viewModel: ExamViewModel
+    private lateinit var adapter: ExamQuestionAdapter
+    private lateinit var btnSubmit: Button
+    private lateinit var progress: ProgressBar
+    private lateinit var errorText: TextView
+    private lateinit var btnRetry: Button
+    private var shownQuestions: List <ExamQuestion> = emptyList ()
+    private var navigated = false
+    private var quizId = ""
+
+    override fun onCreate (savedInstanceState: Bundle?) {
+        super.onCreate (savedInstanceState)
+        setContentView (R.layout.activity_do_exam)
+
+        quizId = intent.getStringExtra (EXTRA_QUIZ_ID).orEmpty ()
+        if (quizId.isBlank ()) {
+            Toast.makeText (this, "Thiếu mã đề thi", Toast.LENGTH_LONG).show ()
+            finish ()
+            return
+        }
+
+        viewModel = ViewModelProvider (
+            this, ExamViewModelFactory (FirestoreExamRepository ())
+        )[ExamViewModel::class.java]
+
+        btnSubmit = findViewById (R.id.btnSubmitExam)
+        progress = findViewById (R.id.progressExam)
+        errorText = findViewById (R.id.tvExamError)
+        btnRetry = findViewById (R.id.btnRetryExam)
+        adapter = ExamQuestionAdapter { questionId, optionKey ->
+            viewModel.selectAnswer (questionId, optionKey)
+        }
+        findViewById <RecyclerView> (R.id.rvExamQuestions).apply {
+            layoutManager = LinearLayoutManager (this@DoExamActivity)
+            adapter = this@DoExamActivity.adapter
+        }
+        btnSubmit.setOnClickListener { confirmSubmit () }
+        btnRetry.setOnClickListener { viewModel.retryLoad (quizId) }
+
+        onBackPressedDispatcher.addCallback (this, object : OnBackPressedCallback (true) {
+            override fun handleOnBackPressed () {
+                AlertDialog.Builder (this@DoExamActivity)
+                    .setTitle ("Rời phòng thi?")
+                    .setMessage ("Nếu rời màn hình, bài làm chưa nộp có thể bị mất.")
+                    .setNegativeButton ("Ở lại", null)
+                    .setPositiveButton ("Rời đi") { _, _ -> finish () }
+                    .show ()
+            }
+        })
+
+        viewModel.state.observe (this) { state ->
+            if (state.completed != null && !navigated) {
+                navigated = true
+                openReviewAfterSubmit (state)
+                return@observe
+            }
+
+            progress.visibility = if (state.loading || state.submitting) {
+                View.VISIBLE
+            } else View.GONE
+            findViewById <TextView> (R.id.tvExamTitle).text = state.title
+            findViewById <TextView> (R.id.tvExamProgress).text =
+                "Đã chọn: ${state.answers.size}/${state.questions.size} câu"
+            findViewById <TextView> (R.id.tvExamTimer).text =
+                state.remainingMillis?.let { formatTime (it) } ?: "Không giới hạn"
+
+            if (shownQuestions !== state.questions) {
+                shownQuestions = state.questions
+                adapter.showQuestions (state.questions, state.answers)
+            } else {
+                adapter.updateAnswers (state.answers)
+            }
+            errorText.text = state.error.orEmpty ()
+            errorText.visibility = if (state.error == null) View.GONE else View.VISIBLE
+            btnRetry.visibility = if (!state.loading && state.questions.isEmpty () &&
+                state.error != null) View.VISIBLE else View.GONE
+            btnSubmit.isEnabled = state.questions.isNotEmpty () &&
+                !state.loading && !state.submitting
+            btnSubmit.text = if (state.submitting) "Đang lưu kết quả..." else "Nộp bài"
+        }
+        viewModel.openExam (quizId)
+    }
+
+
+    /** Chỉ chuyển màn hình sau khi Firestore đã lưu bài thành công. */
+    private fun openReviewAfterSubmit (state: ExamUiState) {
+        val saved = state.completed ?: return
+        val writeResult = runCatching {
+            ExamReviewStore.save (
+                context = this,
+                resultId = saved.resultId,
+                title = saved.quizTitle,
+                questions = state.questions,
+                answers = state.answers,
+                timeUp = saved.timeUp
+            )
+        }
+
+        writeResult.onSuccess {
+            startActivity( Intent (this, ExamReviewActivity::class.java).apply {
+                putExtra (ExamReviewActivity.EXTRA_RESULT_ID, saved.resultId)
+            })
+            finish ()
+        }.onFailure { error ->
+            AlertDialog.Builder (this)
+                .setTitle ("Bài đã nộp thành công")
+                .setMessage (
+                    "Điểm đã được lưu, nhưng không lưu được dữ liệu xem lại " +
+                        "trên máy: ${error.localizedMessage}"
+                )
+                .setPositiveButton ("Thử lại") { _, _ ->
+                    openReviewAfterSubmit (state)
+                }
+                .setNegativeButton ("Về trang chủ") { _, _ ->
+                    startActivity(Intent (this, StudentHomeActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    })
+                    finish ()
+                }
+                .setCancelable (false)
+                .show()
+        }
+    }
+
+    override fun onResume () {
+        super.onResume ()
+        if (::viewModel.isInitialized) viewModel.checkTime ()
+    }
+
+    private fun confirmSubmit () {
+        val state = viewModel.state.value ?: return
+        if (state.submitting || state.questions.isEmpty ()) return
+        AlertDialog.Builder (this)
+            .setTitle ("Xác nhận nộp bài")
+            .setMessage(
+                "Bạn đã trả lời ${state.answers.size}/${state.questions.size} câu. " +
+                    "Bạn muốn nộp bài ngay?"
+            )
+            .setNegativeButton ("Làm tiếp", null)
+            .setPositiveButton ("Nộp bài") { _, _ -> viewModel.submit () }
+            .show ()
+    }
+
+    private fun formatTime (millis: Long): String {
+        val seconds = (millis + 999L) / 1_000L
+        val hours = seconds / 3_600L
+        val minutes = (seconds % 3_600L) / 60L
+        val secondPart = seconds % 60L
+        return if (hours > 0) {
+            String.format (Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, secondPart)
+        } else {
+            String.format (Locale.getDefault(), "%02d:%02d", minutes, secondPart)
+        }
+    }
+}
+=== ExamViewModel.kt ===
+package com.example.english12quiz.ui.student
+
+import android.os.CountDownTimer
+import android.os.SystemClock
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.example.english12quiz.data.model.ExamQuestion
+import com.example.english12quiz.data.repository.FirestoreExamRepository
+import com.example.english12quiz.data.repository.LoadedExam
+import com.example.english12quiz.data.repository.SubmittedExam
+
+/** CountDownTimer nằm trong ViewModel, nên xoay màn hình không đặt lại giờ. */
+data class ExamUiState (
+    val loading: Boolean = false,
+    val title: String = "",
+    val questions: List <ExamQuestion> = emptyList (),
+    val answers: Map <String, String> = emptyMap (),
+    val remainingMillis: Long? = null,
+    val submitting: Boolean = false,
+    val completed: SubmittedExam? = null,
+    val error: String? = null
+)
+
+class ExamViewModel (
+    private val repository: FirestoreExamRepository
+) : ViewModel () {
+    private val _state = MutableLiveData (ExamUiState ())
+    val state: LiveData <ExamUiState> = _state
+
+    private var loadedQuizId: String? = null
+    private var exam: LoadedExam? = null
+    private val answers = mutableMapOf <String, String> ()
+    private var timer: CountDownTimer? = null
+    private var deadlineElapsed: Long? = null
+    private var submitted = false
+    private var resultId: String? = null
+
+    fun openExam (quizId: String) {
+        if (loadedQuizId == quizId) return
+        loadedQuizId = quizId
+        _state.value = ExamUiState (loading = true)
+
+        repository.loadExam (quizId) { result ->
+            result.onSuccess { loaded ->
+                exam = loaded
+                answers.clear ()
+                val duration = loaded.quiz.durationMinutes?.takeIf { it > 0 }
+                deadlineElapsed = duration?.let {
+                    SystemClock.elapsedRealtime () + it * 60_000L
+                }
+                _state.value = ExamUiState (
+                    title = loaded.quiz.title,
+                    questions = loaded.questions,
+                    remainingMillis = duration?.toLong()?.times (60_000L)
+                )
+                startCountdown ()
+            }.onFailure { error ->
+                _state.value = ExamUiState (error =
+                    "Không tải được bài thi: ${error.localizedMessage}")
+            }
+        }
+    }
+
+    fun retryLoad (quizId: String) {
+        if (exam != null) return
+        loadedQuizId = null
+        openExam (quizId)
+    }
+
+    fun selectAnswer (questionId: String, optionKey: String) {
+        if (submitted || _state.value?.submitting == true) return
+        if (optionKey !in listOf("A", "B", "C", "D")) return
+        if (exam?.questions?.none { it.id == questionId } != false) return
+        answers[questionId] = optionKey
+        _state.value = _state.value?.copy (answers = answers.toMap ())
+    }
+
+    fun checkTime () {
+        if (exam == null || submitted) return
+        val deadline = deadlineElapsed ?: return
+        val remaining = (deadline - SystemClock.elapsedRealtime ()).coerceAtLeast (0L)
+        _state.value = _state.value?.copy (remainingMillis = remaining)
+        if (remaining == 0L) submit (timeUp = true)
+    }
+
+    private fun startCountdown () {
+        timer?.cancel ()
+        val deadline = deadlineElapsed ?: return
+        val remaining = (deadline - SystemClock.elapsedRealtime ()).coerceAtLeast (0L)
+        if (remaining == 0L) {
+            submit (timeUp = true)
+            return
+        }
+        timer = object : CountDownTimer (remaining, 500L) {
+            override fun onTick (millisUntilFinished: Long) {
+                val left = (deadline - SystemClock.elapsedRealtime ()).coerceAtLeast (0L)
+                _state.value = _state.value?.copy (remainingMillis = left)
+                if (left == 0L) submit (timeUp = true)
+            }
+
+            override fun onFinish () {
+                _state.value = _state.value?.copy (remainingMillis = 0L)
+                submit (timeUp = true)
+            }
+        }.start ()
+    }
+
+    /** Chặn nhấn nộp liên tục; có thể thử lại cùng resultId nếu lưu thất bại. */
+    fun submit (timeUp: Boolean = false) {
+        val currentExam = exam ?: return
+        if (submitted || _state.value?.submitting == true) return
+        timer?.cancel ()
+        val effectiveTimeUp = timeUp ||
+            (deadlineElapsed?.let { SystemClock.elapsedRealtime () >= it } == true)
+        _state.value = _state.value?.copy (submitting = true, error = null)
+
+        val id = resultId ?: repository.newResultId ().also { resultId = it }
+        repository.submitExam (currentExam, answers.toMap (), effectiveTimeUp, id) { result ->
+            result.onSuccess { saved ->
+                submitted = true
+                _state.value = _state.value?.copy (
+                    submitting = false,
+                    completed = saved,
+                    error = null
+                )
+            }.onFailure { error ->
+                _state.value = _state.value?.copy (
+                    submitting = false,
+                    error = "Chưa lưu được bài: ${error.localizedMessage}. Hãy thử nộp lại."
+                )
+            }
+        }
+    }
+
+    override fun onCleared () {
+        timer?.cancel ()
+        super.onCleared ()
+    }
+}
+
+class ExamViewModelFactory (
+    private val repository: FirestoreExamRepository
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create (modelClass: Class <T>): T {
+        if (modelClass.isAssignableFrom (ExamViewModel::class.java)) {
+            @Suppress ("UNCHECKED_CAST")
+            return ExamViewModel (repository) as T
+        }
+        throw IllegalArgumentException ("Không biết ViewModel: $modelClass")
+    }
+}
+=== QuizAdapter.kt ===
+package com.example.english12quiz.ui.student
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.example.english12quiz.R
+import com.example.english12quiz.data.model.Quiz
+
+class QuizAdapter (
+    private val items: MutableList <Quiz> = mutableListOf (),
+    private val onClick: (Quiz) -> Unit
+) : RecyclerView.Adapter <QuizAdapter.QuizViewHolder> () {
+
+    class QuizViewHolder(view: View) : RecyclerView.ViewHolder (view) {
+        val tvTopicName: TextView = view.findViewById (R.id.tvTopicName)
+        val tvQuizTitle: TextView = view.findViewById (R.id.tvQuizTitle)
+        val tvQuizMeta: TextView = view.findViewById (R.id.tvQuizMeta)
+        val tvStatus: TextView = view.findViewById (R.id.tvStatus)
+        val tvPracticeLabel: TextView = view.findViewById (R.id.tvPracticeLabel)
+        val btnStartQuiz: Button = view.findViewById (R.id.btnStartQuiz)
+    }
+
+    override fun onCreateViewHolder (parent: ViewGroup, viewType: Int): QuizViewHolder {
+        val view = LayoutInflater.from (parent.context)
+            .inflate (R.layout.item_student_quiz, parent, false)
+        return QuizViewHolder (view)
+    }
+
+    override fun onBindViewHolder (holder: QuizViewHolder, position: Int) {
+        val ctx = holder.itemView.context
+        val quiz = items [position]
+
+        holder.tvTopicName.text = quiz.topicName
+        holder.tvQuizTitle.text = quiz.title
+
+        val duration = quiz.durationMinutes ?: 0
+        val attempts = quiz.maxAttempts?.let {
+            ctx.getString (R.string.quiz_attempts, it)
+        } ?: ctx.getString (R.string.unlimited_attempts)
+
+        holder.tvQuizMeta.text = ctx.getString (
+            R.string.quiz_meta_format,
+            quiz.questionCount,
+            duration,
+            attempts
+        )
+
+        holder.tvStatus.text = quiz.status
+        holder.tvPracticeLabel.text = if (quiz.rankingEnabled) {
+            ctx.getString (R.string.mode_ranked_short)
+        } else {
+            ctx.getString (R.string.mode_practice_short)
+        }
+
+        holder.btnStartQuiz.setOnClickListener { onClick(quiz) }
+        holder.itemView.setOnClickListener { onClick(quiz) }
+    }
+
+    override fun getItemCount (): Int = items.size
+
+    fun submitData (newItems: List<Quiz>) {
+        items.clear ()
+        items.addAll (newItems)
+        notifyDataSetChanged ()
+    }
+}
+=== StudentHomeActivity.kt ===
+package com.example.english12quiz.ui.student
+
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import android.text.InputType
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
+import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.english12quiz.R
+import com.example.english12quiz.data.repository.AuthRepository
+import com.example.english12quiz.data.repository.FirestoreQuizRepository
+import com.example.english12quiz.ui.auth.LoginActivity
+import com.example.english12quiz.ui.profile.InformationActivity
+import com.google.firebase.auth.EmailAuthProvider
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
+import com.google.firebase.auth.UserProfileChangeRequest
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.SetOptions
+import java.util.Locale
+
+class StudentHomeActivity : AppCompatActivity() {
+
+    private val auth = FirebaseAuth.getInstance()
+    private val firestore = FirebaseFirestore.getInstance()
+    private lateinit var viewModel: StudentHomeViewModel
+    private lateinit var homeQuizAdapter: QuizAdapter
+    private lateinit var tabQuizAdapter: QuizAdapter
+
+    private lateinit var sectionHome: View
+    private lateinit var sectionQuizzes: View
+    private lateinit var sectionResults: View
+    private lateinit var sectionProfile: View
+
+    private lateinit var navHome: TextView
+    private lateinit var navQuizzes: TextView
+    private lateinit var navResults: TextView
+    private lateinit var navProfile: TextView
+
+    private lateinit var tvResultsSummary: TextView
+    private lateinit var tvResultsEmpty: TextView
+    private lateinit var progressResults: ProgressBar
+    private lateinit var containerResultsList: LinearLayout
+
+    private lateinit var tvProfileName: TextView
+    private lateinit var tvProfileEmail: TextView
+    private lateinit var tvProfileAvatar: TextView
+    private lateinit var tvStatAvg: TextView
+    private lateinit var tvStatAttempts: TextView
+    private lateinit var tvStatPassed: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_student_home)
+
+        if (auth.currentUser == null) {
+            goToLogin()
+            return
+        }
+
+        bindViews()
+        setupHeaderAndLogout()
+        setupRecyclerViews()
+        setupProfileActions()
+        setupBottomNav()
+        observeQuizzes()
+
+        selectTab(0)
+        loadStudentIdentity()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (auth.currentUser != null && ::viewModel.isInitialized) {
+            viewModel.loadQuizzes()
+        }
+    }
+
+    private fun bindViews() {
+        sectionHome = findViewById(R.id.sectionHome)
+        sectionQuizzes = findViewById(R.id.sectionQuizzes)
+        sectionResults = findViewById(R.id.sectionResults)
+        sectionProfile = findViewById(R.id.sectionProfile)
+
+        navHome = findViewById(R.id.navHome)
+        navQuizzes = findViewById(R.id.navQuizzes)
+        navResults = findViewById(R.id.navResults)
+        navProfile = findViewById(R.id.navProfile)
+
+        tvResultsSummary = findViewById(R.id.tvResultsSummary)
+        tvResultsEmpty = findViewById(R.id.tvResultsEmpty)
+        progressResults = findViewById(R.id.progressResults)
+        containerResultsList = findViewById(R.id.containerResultsList)
+
+        tvProfileName = findViewById(R.id.tvProfileName)
+        tvProfileEmail = findViewById(R.id.tvProfileEmail)
+        tvProfileAvatar = findViewById(R.id.tvProfileAvatar)
+        tvStatAvg = findViewById(R.id.tvStatAvg)
+        tvStatAttempts = findViewById(R.id.tvStatAttempts)
+        tvStatPassed = findViewById(R.id.tvStatPassed)
+    }
+
+    private fun setupHeaderAndLogout() {
+        val user = auth.currentUser
+        val fallbackName = user?.displayName
+            ?: user?.email?.substringBefore("@")
+            ?: getString(R.string.student_default_name)
+
+        findViewById<TextView>(R.id.tvStudentGreeting).text =
+            getString(R.string.student_home_greeting, fallbackName)
+        findViewById<Button>(R.id.btnStudentLogout).setOnClickListener {
+            confirmLogout()
+        }
+    }
+
+    private fun setupRecyclerViews() {
+        homeQuizAdapter = QuizAdapter { quiz -> openPreExam(quiz.id) }
+        tabQuizAdapter = QuizAdapter { quiz -> openPreExam(quiz.id) }
+
+        findViewById<RecyclerView>(R.id.rvStudentQuizzes).apply {
+            layoutManager = LinearLayoutManager(this@StudentHomeActivity)
+            adapter = homeQuizAdapter
+            isNestedScrollingEnabled = false
+        }
+
+        findViewById<RecyclerView>(R.id.rvAllQuizzesTab).apply {
+            layoutManager = LinearLayoutManager(this@StudentHomeActivity)
+            adapter = tabQuizAdapter
+            isNestedScrollingEnabled = false
+        }
+    }
+
+    private fun createAuthRepository(): AuthRepository {
+        return object : AuthRepository {
+            override fun currentDisplayName(): String? = auth.currentUser?.displayName
+
+            override fun login(
+                email: String,
+                password: String,
+                callback: (Result<Unit>) -> Unit
+            ) {
+                auth.signInWithEmailAndPassword(email, password)
+                    .addOnSuccessListener { callback(Result.success(Unit)) }
+                    .addOnFailureListener { callback(Result.failure(it)) }
+            }
+
+            override fun register(
+                fullName: String,
+                email: String,
+                password: String,
+                callback: (Result<Unit>) -> Unit
+            ) {
+                auth.createUserWithEmailAndPassword(email, password)
+                    .addOnSuccessListener {
+                        val updates = UserProfileChangeRequest.Builder()
+                            .setDisplayName(fullName)
+                            .build()
+                        auth.currentUser?.updateProfile(updates)
+                            ?.addOnCompleteListener { callback(Result.success(Unit)) }
+                            ?: callback(Result.success(Unit))
+                    }
+                    .addOnFailureListener { callback(Result.failure(it)) }
+            }
+
+            override fun signOut() {
+                auth.signOut()
+            }
+        }
+    }
+
+    private fun observeQuizzes() {
+        val factory = StudentHomeViewModelFactory(
+            quizRepository = FirestoreQuizRepository(),
+            authRepository = createAuthRepository()
+        )
+        viewModel = ViewModelProvider(this, factory)[StudentHomeViewModel::class.java]
+
+        viewModel.state.observe(this) { state ->
+            findViewById<ProgressBar>(R.id.progressStudentHome).visibility =
+                if (state.loading) View.VISIBLE else View.GONE
+
+            val errorView = findViewById<TextView>(R.id.tvStudentHomeError)
+            errorView.text = state.error.orEmpty()
+            errorView.visibility = if (state.error != null) View.VISIBLE else View.GONE
+
+            findViewById<TextView>(R.id.tvStudentEmptyQuizzes).visibility =
+                if (!state.loading && state.error == null && state.quizzes.isEmpty()) View.VISIBLE
+                else View.GONE
+
+            homeQuizAdapter.submitData(state.quizzes)
+
+            findViewById<ProgressBar>(R.id.progressQuizzesTab).visibility =
+                if (state.loading) View.VISIBLE else View.GONE
+
+            val tabError = findViewById<TextView>(R.id.tvQuizzesTabError)
+            tabError.text = state.error.orEmpty()
+            tabError.visibility = if (state.error != null) View.VISIBLE else View.GONE
+
+            findViewById<TextView>(R.id.tvQuizzesTabEmpty).visibility =
+                if (!state.loading && state.error == null && state.quizzes.isEmpty()) View.VISIBLE
+                else View.GONE
+
+            findViewById<TextView>(R.id.tvQuizzesTabSummary).text =
+                getString(R.string.live_quizzes_count, state.quizzes.size)
+            tabQuizAdapter.submitData(state.quizzes)
+        }
+
+        viewModel.loadQuizzes()
+    }
+
+    private fun loadStudentIdentity() {
+        val user = auth.currentUser ?: return
+        val email = user.email.orEmpty().ifBlank { getString(R.string.no_email_vn) }
+        val authName = user.displayName?.trim().orEmpty()
+            .ifBlank { email.substringBefore("@").ifBlank { getString(R.string.student_default_name) } }
+
+        applyStudentName(authName, email)
+
+        firestore.collection("users").document(user.uid).get()
+            .addOnSuccessListener { doc ->
+                val firestoreName = doc.getString("fullName")?.trim().orEmpty()
+                    .ifBlank { doc.getString("name")?.trim().orEmpty() }
+                if (firestoreName.isNotBlank()) {
+                    applyStudentName(firestoreName, email)
+                }
+            }
+    }
+
+    private fun applyStudentName(name: String, email: String) {
+        findViewById<TextView>(R.id.tvStudentGreeting).text =
+            getString(R.string.student_home_greeting, name)
+        tvProfileName.text = name
+        tvProfileEmail.text = email
+        tvProfileAvatar.text = initialsOf(name)
+    }
+
+    private fun initialsOf(name: String): String {
+        val parts = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        return when {
+            parts.isEmpty() -> getString(R.string.student_avatar_fallback)
+            parts.size == 1 -> parts[0].take(2).uppercase(Locale.getDefault())
+            else -> "${parts.first().first()}${parts.last().first()}".uppercase(Locale.getDefault())
+        }
+    }
+
+    private fun setupProfileActions() {
+        findViewById<Button>(R.id.btnProfileEditName)?.setOnClickListener {
+            showEditNameDialog()
+        }
+        findViewById<TextView>(R.id.btnProfileToResults)?.setOnClickListener {
+            selectTab(2)
+        }
+        findViewById<TextView>(R.id.btnProfileToQuizzes)?.setOnClickListener {
+            selectTab(1)
+        }
+        findViewById<View>(R.id.btnProfileLanguage)?.setOnClickListener {
+            showLanguageDialog()
+        }
+        findViewById<View>(R.id.btnProfileBiometric)?.setOnClickListener {
+            toggleBiometricLogin()
+        }
+        findViewById<View>(R.id.btnProfileNotifications)?.setOnClickListener {
+            openActivityByClassName(
+                "com.example.english12quiz.ui.profile.NotificationSettingsActivity",
+                "com.example.english12quiz.ui.student.NotificationSettingsActivity"
+            )
+        }
+        findViewById<View>(R.id.btnProfileFaq)?.setOnClickListener {
+            openInformation(InformationActivity.TYPE_FAQ)
+        }
+        findViewById<View>(R.id.btnProfileTerms)?.setOnClickListener {
+            openInformation(InformationActivity.TYPE_TERMS)
+        }
+        findViewById<View>(R.id.btnProfilePrivacy)?.setOnClickListener {
+            openInformation(InformationActivity.TYPE_PRIVACY)
+        }
+        findViewById<View>(R.id.btnProfileDeleteAccount)?.setOnClickListener {
+            confirmDeleteAccount()
+        }
+        findViewById<TextView>(R.id.btnProfileLogout)?.setOnClickListener {
+            confirmLogout()
+        }
+    }
+
+    private fun toggleBiometricLogin() {
+        val uid = auth.currentUser?.uid ?: return
+        val prefs = getSharedPreferences("biometric_prefs", MODE_PRIVATE)
+        val key = "biometric_enabled_$uid"
+        val currentlyEnabled = prefs.getBoolean(key, false)
+
+        val biometricManager = BiometricManager.from(this)
+        val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or
+                BiometricManager.Authenticators.BIOMETRIC_WEAK
+
+        when (biometricManager.canAuthenticate(authenticators)) {
+            BiometricManager.BIOMETRIC_SUCCESS -> Unit
+            BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE,
+            BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> {
+                Toast.makeText(this, getString(R.string.biometric_not_available), Toast.LENGTH_SHORT).show()
+                return
+            }
+            BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
+                Toast.makeText(this, getString(R.string.biometric_not_enrolled), Toast.LENGTH_SHORT).show()
+                return
+            }
+            else -> {
+                Toast.makeText(this, getString(R.string.biometric_not_available), Toast.LENGTH_SHORT).show()
+                return
+            }
+        }
+
+        val executor = ContextCompat.getMainExecutor(this)
+        val biometricPrompt = BiometricPrompt(
+            this,
+            executor,
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    super.onAuthenticationSucceeded(result)
+                    val newState = !currentlyEnabled
+                    prefs.edit().putBoolean(key, newState).apply()
+                    val msg = if (newState) {
+                        getString(R.string.biometric_enabled_toast)
+                    } else {
+                        getString(R.string.biometric_disabled_toast)
+                    }
+                    Toast.makeText(this@StudentHomeActivity, msg, Toast.LENGTH_SHORT).show()
+                }
+
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    super.onAuthenticationError(errorCode, errString)
+                    if (errorCode != BiometricPrompt.ERROR_USER_CANCELED &&
+                        errorCode != BiometricPrompt.ERROR_NEGATIVE_BUTTON
+                    ) {
+                        Toast.makeText(
+                            this@StudentHomeActivity,
+                            getString(R.string.biometric_auth_failed_toast, errString.toString()),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+
+                override fun onAuthenticationFailed() {
+                    super.onAuthenticationFailed()
+                    Toast.makeText(
+                        this@StudentHomeActivity,
+                        getString(R.string.biometric_auth_failed_toast, getString(R.string.unknown_error)),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        )
+
+        val promptInfo = BiometricPrompt.PromptInfo.Builder()
+            .setTitle(getString(R.string.biometric_prompt_title))
+            .setSubtitle(getString(R.string.biometric_prompt_subtitle))
+            .setNegativeButtonText(getString(R.string.biometric_prompt_negative))
+            .build()
+
+        biometricPrompt.authenticate(promptInfo)
+    }
+
+    private fun openInformation(type: String) {
+        startActivity(
+            Intent(this, InformationActivity::class.java).apply {
+                putExtra(InformationActivity.EXTRA_TYPE, type)
+            }
+        )
+    }
+
+    private fun openActivityByClassName(vararg classNames: String) {
+        for (name in classNames) {
+            try {
+                val clazz = Class.forName(name)
+                startActivity(Intent(this, clazz))
+                return
+            } catch (_: ClassNotFoundException) {
+            }
+        }
+        Toast.makeText(this, getString(R.string.unknown_error), Toast.LENGTH_SHORT).show()
+    }
+
+    private fun confirmDeleteAccount() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.delete_account_confirm_title)
+            .setMessage(R.string.delete_account_confirm_message)
+            .setPositiveButton(getString(R.string.action_delete)) { _, _ ->
+                performDeleteAccount()
+            }
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .show()
+    }
+
+    private fun performDeleteAccount() {
+        val user = auth.currentUser ?: return
+        val uid = user.uid
+
+        user.delete()
+            .addOnSuccessListener {
+                firestore.collection("users").document(uid).delete()
+                Toast.makeText(this, getString(R.string.account_deleted_toast), Toast.LENGTH_SHORT).show()
+                goToLogin()
+            }
+            .addOnFailureListener { e ->
+                if (e is FirebaseAuthRecentLoginRequiredException) {
+                    promptReauthAndDelete(user.email)
+                } else {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.delete_account_error, e.message ?: getString(R.string.unknown_error)),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+    }
+
+    private fun promptReauthAndDelete(email: String?) {
+        val user = auth.currentUser ?: return
+        val currentEmail = email ?: user.email
+        if (currentEmail.isNullOrBlank()) {
+            Toast.makeText(this, getString(R.string.account_email_not_found), Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val input = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            hint = getString(R.string.password_hint)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.reauth_required_title)
+            .setMessage(R.string.reauth_required_message)
+            .setView(input)
+            .setPositiveButton(getString(R.string.button_ok)) { _, _ ->
+                val password = input.text.toString()
+                if (password.isBlank()) {
+                    Toast.makeText(this, getString(R.string.error_enter_password), Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+                val credential = EmailAuthProvider.getCredential(currentEmail, password)
+                user.reauthenticate(credential)
+                    .addOnSuccessListener { performDeleteAccount() }
+                    .addOnFailureListener { err ->
+                        Toast.makeText(
+                            this,
+                            getString(R.string.delete_account_error, err.message ?: getString(R.string.unknown_error)),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+            }
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .show()
+    }
+
+    private fun showLanguageDialog() {
+        val languages = arrayOf(
+            getString(R.string.english),
+            getString(R.string.vietnamese)
+        )
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.choose_language)
+            .setItems(languages) { _, which ->
+                when (which) {
+                    0 -> setAppLanguage("en")
+                    1 -> setAppLanguage("vi")
+                }
+            }
+            .show()
+    }
+
+    private fun setAppLanguage(languageCode: String) {
+        val appLocale = LocaleListCompat.forLanguageTags(languageCode)
+        AppCompatDelegate.setApplicationLocales(appLocale)
+        recreate()
+    }
+
+    private fun showEditNameDialog() {
+        val user = auth.currentUser ?: return
+        val input = EditText(this).apply {
+            setText(tvProfileName.text.toString())
+            setSelection(text.length)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.edit_name_dialog_title)
+            .setView(input)
+            .setPositiveButton(getString(R.string.action_save)) { _, _ ->
+                val newName = input.text.toString().trim()
+                if (newName.length !in 2..40) {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.name_length_error),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@setPositiveButton
+                }
+
+                val profileUpdates = UserProfileChangeRequest.Builder()
+                    .setDisplayName(newName)
+                    .build()
+
+                user.updateProfile(profileUpdates)
+                    .addOnSuccessListener {
+                        firestore.collection("users").document(user.uid)
+                            .set(mapOf("fullName" to newName), SetOptions.merge())
+                        applyStudentName(newName, tvProfileEmail.text.toString())
+                        Toast.makeText(
+                            this,
+                            getString(R.string.name_updated_toast),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                    .addOnFailureListener { e ->
+                        Toast.makeText(
+                            this,
+                            getString(
+                                R.string.name_save_failed_toast,
+                                e.message ?: getString(R.string.unknown_error)
+                            ),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+            }
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .show()
+    }
+
+    private fun setupBottomNav() {
+        navHome.setOnClickListener { selectTab(0) }
+        navQuizzes.setOnClickListener { selectTab(1) }
+        navResults.setOnClickListener { selectTab(2) }
+        navProfile.setOnClickListener { selectTab(3) }
+    }
+
+    private fun selectTab(index: Int) {
+        sectionHome.visibility = if (index == 0) View.VISIBLE else View.GONE
+        sectionQuizzes.visibility = if (index == 1) View.VISIBLE else View.GONE
+        sectionResults.visibility = if (index == 2) View.VISIBLE else View.GONE
+        sectionProfile.visibility = if (index == 3) View.VISIBLE else View.GONE
+
+        updateNavItem(navHome, index == 0)
+        updateNavItem(navQuizzes, index == 1)
+        updateNavItem(navResults, index == 2)
+        updateNavItem(navProfile, index == 3)
+    }
+
+    private fun updateNavItem(tab: TextView, selected: Boolean) {
+        tab.visibility = View.VISIBLE
+        tab.alpha = 1f
+        if (selected) {
+            tab.setBackgroundColor(Color.parseColor("#2455E8"))
+            tab.setTextColor(Color.WHITE)
+        } else {
+            tab.setBackgroundColor(Color.TRANSPARENT)
+            tab.setTextColor(Color.parseColor("#1E3558"))
+        }
+    }
+
+    private fun openPreExam(quizId: String) {
+        startActivity(
+            Intent(this, PreExamActivity::class.java)
+                .putExtra(PreExamActivity.EXTRA_QUIZ_ID, quizId)
+        )
+    }
+
+    private fun confirmLogout() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.logout_dialog_title)
+            .setMessage(R.string.logout_dialog_message)
+            .setPositiveButton(getString(R.string.action_sign_out)) { _, _ ->
+                viewModel.logout()
+                goToLogin()
+            }
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .show()
+    }
+
+    private fun goToLogin() {
+        startActivity(Intent(this, LoginActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        })
+        finish()
+    }
+}
+=== StudentHomeViewModel.kt ===
+package com.example.english12quiz.ui.student
+
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import com.example.english12quiz.data.model.Quiz
+import com.example.english12quiz.data.repository.AuthRepository
+import com.example.english12quiz.data.repository.QuizRepository
+
+// Trạng thái giao diện Trang chủ Học sinh
+data class HomeUiState (
+    val loading: Boolean = false,
+    val quizzes: List <Quiz> = emptyList (),
+    val error: String? = null,
+
+    // Thống kê học tập
+    val doneCount: Int = 0,
+    val averageScore: Double = 0.0
+)
+
+class StudentHomeViewModel (
+    private val quizRepository: QuizRepository,
+    private val authRepository: AuthRepository
+) : ViewModel () {
+
+    private val _state = MutableLiveData (HomeUiState ())
+
+    val state: LiveData<HomeUiState> = _state
+
+    // Tên học sinh đang đăng nhập
+    val displayName: String
+        get () = authRepository.currentDisplayName ()
+            ?: "học sinh"
+
+    // Lấy danh sách đề thi đang mở từ Firebase
+    fun loadQuizzes () {
+
+        _state.value = (_state.value ?: HomeUiState ()).copy (
+            loading = true,
+            error = null
+        )
+
+        quizRepository.getAvailableQuizzes { result ->
+
+            val currentState = _state.value ?: HomeUiState ()
+
+            _state.value = result.fold(
+
+                onSuccess = { quizzes ->
+                    currentState.copy (
+                        loading = false,
+                        quizzes = quizzes,
+                        error = null
+                    )
+                },
+
+                onFailure = { error ->
+                    currentState.copy (
+                        loading = false,
+                        error = error.localizedMessage
+                            ?: "Không tải được danh sách đề thi"
+                    )
+                }
+            )
+        }
+    }
+
+    // Đăng xuất tài khoản
+    fun logout () {
+        authRepository.signOut ()
+    }
+}

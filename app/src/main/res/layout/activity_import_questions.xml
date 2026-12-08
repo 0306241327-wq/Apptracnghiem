@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F5F7FC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Thanh tiêu đề -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnImportBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quay lại"
+                android:textAllCaps="false" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:text="Nhập câu hỏi"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#1E3558" />
+
+        </LinearLayout>
+
+        <!-- Tên đề thi -->
+        <TextView
+            android:id="@+id/tvImportQuizTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Tên đề thi"
+            android:textColor="#2455E8"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Hướng dẫn -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Nhập câu hỏi từ Excel hoặc CSV"
+            android:textColor="#1E3558"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Chọn tệp .xlsx hoặc .csv chứa các câu hỏi trắc nghiệm. Hệ thống sẽ kiểm tra dữ liệu trước khi nhập lên Firebase."
+            android:textColor="#66758A"
+            android:textSize="14sp" />
+
+        <!-- Nút chọn file -->
+        <Button
+            android:id="@+id/btnChooseQuestionFile"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="24dp"
+            android:text="Chọn file Excel / CSV"
+            android:textAllCaps="false"
+            android:textSize="16sp" />
+
+        <!-- Tên file đã chọn -->
+        <TextView
+            android:id="@+id/tvSelectedQuestionFile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Chưa chọn file nào"
+            android:textColor="#66758A"
+            android:textSize="14sp" />
+
+        <!-- Tiêu đề xem trước -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Xem trước câu hỏi"
+            android:textColor="#1E3558"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Nội dung xem trước -->
+        <TextView
+            android:id="@+id/tvQuestionImportPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="170dp"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:text="Sau khi chọn file, các câu hỏi sẽ được hiển thị tại đây."
+            android:textColor="#66758A"
+            android:textSize="15sp"
+            android:textIsSelectable="true" />
+
+        <!-- Trạng thái nhập -->
+        <TextView
+            android:id="@+id/tvQuestionImportProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Sẵn sàng nhập dữ liệu"
+            android:textColor="#2455E8"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:textStyle="bold" />
+
+        <!-- Nút nhập lên Firebase -->
+        <Button
+            android:id="@+id/btnImportQuestionsNow"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="24dp"
+            android:enabled="false"
+            android:text="Nhập câu hỏi lên Firebase"
+            android:textAllCaps="false"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+</ScrollView>

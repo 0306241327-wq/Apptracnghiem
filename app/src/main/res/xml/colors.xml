@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_blue">#1167F3</color>
+    <color name="primary_blue_light">#EBF3FF</color>
+    <color name="text_dark">#111827</color>
+    <color name="text_gray">#6B7280</color>
+    <color name="bg_screen">#F8FAFC</color>
+    <color name="bg_input">#F1F5F9</color>
+    <color name="border_light">#E5E9F0</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Màu trạng thái đề thi -->
+    <color name="status_live_text">#18864B</color>
+    <color name="status_live_bg">#E3F5EB</color>
+    <color name="status_upcoming_text">#BE8514</color>
+    <color name="status_upcoming_bg">#FEF5E3</color>
+    <color name="status_completed_text">#4B698C</color>
+    <color name="status_completed_bg">#EBF1F6</color>
+</resources>

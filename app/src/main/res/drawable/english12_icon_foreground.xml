@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Hai trang sách nằm gọn vùng an toàn icon adaptive -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M27,36 C37,31 46,33 53,39 L53,75 C46,70 37,69 27,72 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M55,39 C62,33 72,31 81,36 L81,72 C72,69 63,70 55,75 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#1555F1"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M61,55 L67,61 L77,47" />
+</vector>
